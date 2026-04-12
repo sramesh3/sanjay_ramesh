@@ -4,10 +4,14 @@ import { motion } from "framer-motion";
 import { PinContainer } from "./ui/3d-pin";
 import { WobbleCard } from "./ui/wobble-card";
 import { Cover } from "./ui/Cover";
+import { profile } from "@/data/profile";
 
 export default function ContactSection() {
   return (
-    <section id="contact" className="min-h-screen px-4 py-16 bg-black border-t-2 border-t-blue-500">
+    <section
+      id="contact"
+      className="border-t border-white/8 bg-gradient-to-b from-slate-950 via-black to-slate-950 px-4 py-20"
+    >
       <motion.h1
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -32,8 +36,8 @@ export default function ContactSection() {
               </p>
             </div>
             <PinContainer
-              title="https://linkedin.com/in/sanjayramesh1"
-              href="https://linkedin.com/in/sanjayramesh1"
+              title={profile.contact.linkedin}
+              href={profile.contact.linkedin}
               className="mt-6 lg:mt-0 lg:ml-6 h-[20rem] w-[20rem]"
             >
               <img
@@ -52,11 +56,11 @@ export default function ContactSection() {
             Shoot me an Email
           </h2>
           <p className="mt-4 max-w-[26rem] text-left  text-base/6 text-neutral-200">
-            If you have any questions or would like to reach out, feel free to send me an email at sramesh319@gatech.edu!
+            If you have any questions or would like to reach out, feel free to send me an email at {profile.contact.email}!
           </p>
           <PinContainer
-              title="sramesh319@gatech.edu"
-              href="mailto:sramesh319@gatech.edu"
+              title={profile.contact.email}
+              href={`mailto:${profile.contact.email}`}
               className="mt-6 lg:mt-0 lg:ml-6 h-[15rem] w-[15rem]"
             >
               <img
@@ -80,8 +84,8 @@ export default function ContactSection() {
               </p>
             </div>
             <PinContainer
-              title="https://github.com/sramesh3"
-              href="https://github.com/sramesh3"
+              title={profile.contact.github}
+              href={profile.contact.github}
               className="mt-6 lg:mt-0 lg:ml-6 h-[20rem] w-[30rem]"
             >
               <img

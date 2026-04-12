@@ -31,7 +31,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-gradient-to-b from-gray-50 to-gray-100`}
+        className={`${geistSans.variable} ${geistMono.variable} min-h-screen bg-black antialiased text-white`}
       >
         {/* sticky navbar at top */}
         <Navbar />

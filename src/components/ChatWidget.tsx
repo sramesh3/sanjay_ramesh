@@ -13,36 +13,58 @@ export default function ChatWidget() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(false);
 
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL;
-
   const handleSend = async () => {
     const question = input.trim();
     if (!question) return;
 
-    // Add user message
-    setMessages((prev) => [...prev, { role: "user", content: question }]);
+    const nextMessages = [...messages, { role: "user" as const, content: question }];
+
+    setMessages(nextMessages);
     setInput("");
     setLoading(true);
 
     try {
-      const res = await fetch(`${apiUrl}/ask`, {
+      const res = await fetch("/api/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question }),
+        body: JSON.stringify({ question, messages: nextMessages }),
       });
-      const { answer } = await res.json();
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || "Unable to fetch response.");
+      }
+
+      const { answer } = data;
       setMessages((prev) => [...prev, { role: "bot", content: answer }]);
-    } catch (e) {
-      setMessages((prev) => [...prev, { role: "bot", content: "Error: Unable to fetch response." }]);
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Unable to fetch response.";
+
+      setMessages((prev) => [...prev, { role: "bot", content: `Error: ${message}` }]);
     }
 
     setLoading(false);
   };
 
   return (
-    <div className="flex flex-col max-w-xl mx-auto space-y-4 bg-gray-900 p-6 rounded-lg shadow-lg border border-gray-700">
-      {/* Chat history */}
-      <div className="flex-1 space-y-3 overflow-y-auto max-h-96 p-4 rounded-md bg-gray-800 border border-gray-700">
+    <div className="mx-auto flex max-w-xl flex-col space-y-4 rounded-[2rem] border border-white/10 bg-slate-950/80 p-6 shadow-2xl shadow-black/30 backdrop-blur-md">
+      <div className="flex items-center justify-between">
+        <div>
+          <p className="text-xs uppercase tracking-[0.24em] text-slate-400">Portfolio Assistant</p>
+          <h3 className="mt-1 text-lg font-semibold text-white">Ask Sanjay Bot</h3>
+        </div>
+        <div className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300">
+          Live
+        </div>
+      </div>
+      <div className="flex-1 space-y-3 overflow-y-auto max-h-96 rounded-2xl border border-white/8 bg-black/30 p-4">
+        {messages.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-white/10 bg-white/[0.03] p-5 text-sm leading-7 text-slate-400">
+            Ask about my projects, experience, coursework, technical skills, or what kind of work I enjoy most.
+          </div>
+        ) : null}
         {messages.map((msg, idx) => (
           <motion.div
             key={idx}
@@ -61,15 +83,15 @@ export default function ChatWidget() {
                 alt="Bot Profile"
                 width={32}
                 height={32}
-                className="rounded-full border border-gray-600"
+                className="rounded-full border border-slate-600"
               />
             )}
             <span
               className={
-                `inline-block px-4 py-2 rounded-lg whitespace-pre-wrap text-white shadow-md` +
+                `inline-block max-w-[85%] px-4 py-3 rounded-2xl whitespace-pre-wrap text-white shadow-md leading-6` +
                 (msg.role === "user"
                   ? " bg-blue-500"
-                  : " bg-gray-700")
+                  : " bg-slate-800")
               }
             >
               {msg.content}
@@ -80,21 +102,26 @@ export default function ChatWidget() {
                 alt="User Profile"
                 width={32}
                 height={32}
-                className="rounded-full border border-gray-600"
+                className="rounded-full border border-slate-600"
               />
             )}
           </motion.div>
         ))}
       </div>
 
-      {/* Input area */}
       <div className="flex items-center space-x-2">
         <motion.textarea
           rows={2}
           value={input}
           onChange={(e) => setInput(e.currentTarget.value)}
-          className="flex-1 p-3 border rounded-md resize-none text-white bg-gray-800 border-gray-700 focus:ring-2 focus:ring-blue-500 focus:outline-none"
-          placeholder="Ask me anything…"
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+              e.preventDefault();
+              void handleSend();
+            }
+          }}
+          className="flex-1 resize-none rounded-2xl border border-white/8 bg-black/25 p-3 text-white focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          placeholder="Ask about my projects, experience, or skills..."
           disabled={loading}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -103,7 +130,7 @@ export default function ChatWidget() {
         <motion.button
           onClick={handleSend}
           disabled={loading}
-          className="px-4 py-2 bg-blue-600 text-white rounded-md shadow-md hover:bg-blue-700 disabled:opacity-50 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          className="rounded-2xl bg-blue-600 px-4 py-3 text-white shadow-md hover:bg-blue-700 disabled:opacity-50 focus:ring-2 focus:ring-blue-500 focus:outline-none"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >

@@ -88,7 +88,7 @@ export const WavyBackground = ({
     ctx.fillStyle = backgroundFill || "black";
     ctx.globalAlpha = waveOpacity || 0.5;
     ctx.fillRect(0, 0, w, h);
-    drawWave(5);
+    drawWave(3);
     animationId = requestAnimationFrame(render);
   };
 
@@ -112,7 +112,7 @@ export const WavyBackground = ({
   return (
     <div
       className={cn(
-        "h-screen flex flex-col items-center justify-center",
+        "relative h-screen overflow-hidden bg-black flex flex-col items-center justify-center",
         containerClassName
       )}
     >
