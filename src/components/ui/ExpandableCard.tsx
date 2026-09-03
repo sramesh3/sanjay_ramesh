@@ -89,6 +89,11 @@ export function ExpandableCardDemo() {
                     >
                       {active.description}
                     </motion.p>
+                    {active.dateRange ? (
+                      <p className="mt-1 text-xs font-medium text-neutral-500 dark:text-neutral-500">
+                        {active.dateRange}
+                      </p>
+                    ) : null}
                   </div>
                 </div>
                 <div className="pt-4 relative px-4">
@@ -141,6 +146,11 @@ export function ExpandableCardDemo() {
                 >
                   {project.description}
                 </motion.p>
+                {project.dateRange ? (
+                  <p className="mt-1 text-center text-xs font-medium text-slate-400 md:text-left">
+                    {project.dateRange}
+                  </p>
+                ) : null}
               </div>
             </div>
           </motion.div>

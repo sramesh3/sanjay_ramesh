@@ -1,109 +1,48 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { CardBody, CardContainer, CardItem } from "./ui/3d-card";
-import { Cover } from "./ui/Cover";
 import { profile } from "@/data/profile";
 
 export default function EducationSection() {
-  const education = profile.education;
+  const undergraduateEducation = profile.education.find((item) => item.degree.startsWith("B.S."));
 
   return (
-    <section
-      id="education"
-      className="border-t border-white/8 bg-gradient-to-b from-black via-slate-950 to-black px-4 py-20"
-    >
-      <motion.h1
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="text-4xl md:text-4xl lg:text-6xl font-semibold max-w-7xl mx-auto text-center relative z-20 py-6 bg-clip-text text-transparent bg-gradient-to-b from-neutral-800 via-neutral-700 to-neutral-700 dark:from-neutral-800 dark:via-white dark:to-white"
-      >
-        <Cover>Education</Cover>
-      </motion.h1>
-
-      <CardContainer className="inter-var">
-        <CardBody className="relative group/card dark:hover:shadow-2xl dark:hover:shadow-emerald-500/[0.1] dark:bg-black dark:border-white/[0.2] border-white/[0.5] w-[30rm] h-[23rm] rounded-xl p-6 border">
-          <CardItem translateZ="50" className="text-xl font-bold text-white dark:text-white">
-            {education.school}
-          </CardItem>
-          <CardItem
-            as="p"
-            translateZ="60"
-            className="text-neutral-300 text-sm max-w-sm mt-2 dark:text-neutral-300"
-          >
-            {education.degree}
-            <br />
-            GPA {education.gpa} | Expected Graduation: {education.graduation}
-          </CardItem>
-          <CardItem translateZ="100" className="w-full mt-4">
-            <img
-              src="/images/buzz.jpeg"
-              height="1000"
-              width="1000"
-              className="h-60 w-full object-cover rounded-xl group-hover/card:shadow-xl"
-              alt="Georgia Tech mascot"
-            />
-          </CardItem>
-        </CardBody>
-      </CardContainer>
-
-      <div className="mx-auto mt-2 flex max-w-7xl flex-wrap justify-center gap-8 xl:flex-nowrap">
-        <CardContainer className="inter-var">
-          <CardBody className="relative group/card dark:hover:shadow-2xl dark:hover:shadow-emerald-500/[0.1] dark:bg-black dark:border-white/[0.2] border-white/[0.5] w-[30rem] h-[23rem] rounded-xl p-6 border">
-            <CardItem
-              translateZ="50"
-              className="text-xl font-bold text-white dark:text-white text-center"
+    <section id="education" className="border-y border-white/10 bg-[#060b17] px-5 py-24 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-6xl">
+        <p className="text-sm font-semibold uppercase tracking-[0.24em] text-sky-300">Education</p>
+        <h2 className="mt-3 text-4xl font-semibold tracking-tight text-white sm:text-5xl">Grounded in computer science.</h2>
+        <div className="mt-12 grid gap-4 md:grid-cols-2">
+          {profile.education.map((item, index) => (
+            <motion.article
+              key={item.degree}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.4, delay: index * 0.08 }}
+              className="rounded-2xl border border-white/10 bg-white/[0.035] p-6"
             >
-              Specializations
-            </CardItem>
-            <div className="grid grid-cols-2 gap-4 mt-4">
-              {education.specializations.map((specialization, index) => (
-                <div key={specialization}>
-                  <CardItem
-                    translateZ="60"
-                    className="text-lg font-semibold text-white dark:text-white"
-                  >
-                    {specialization}
-                  </CardItem>
-                  <CardItem translateZ="100" className="w-full mt-2">
-                    <img
-                      src={index === 0 ? "/images/intelligence.jpeg" : "/images/information.jpeg"}
-                      height="1000"
-                      width="1000"
-                      className="h-60 w-full object-cover rounded-xl group-hover/card:shadow-xl"
-                      alt={specialization}
-                    />
-                  </CardItem>
-                </div>
+              <p className="text-sm font-medium text-sky-200">{item.school}</p>
+              <h3 className="mt-3 text-2xl font-semibold text-white">{item.degree}</h3>
+              {!item.degree.startsWith("B.S.") ? <p className="mt-2 text-sm text-slate-400">Specialization: {item.specializations.join(", ")}</p> : null}
+              {item.gpa || item.completion ? (
+                <p className="mt-5 text-sm text-slate-300">
+                  {item.gpa ? `GPA ${item.gpa}` : ""}{item.gpa && item.completion ? "  ·  " : ""}{item.completion ? `Completed ${item.completion}` : ""}
+                </p>
+              ) : null}
+            </motion.article>
+          ))}
+        </div>
+
+        {undergraduateEducation ? (
+          <div className="mt-10">
+            <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-slate-400">Relevant coursework</h3>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {undergraduateEducation.coursework.map((course) => (
+                <span key={course} className="rounded-md border border-white/10 px-2.5 py-1.5 text-sm text-slate-300">{course}</span>
               ))}
             </div>
-          </CardBody>
-        </CardContainer>
-
-        <CardContainer className="inter-var">
-          <CardBody className="relative group/card dark:hover:shadow-2xl dark:hover:shadow-emerald-500/[0.1] dark:bg-black dark:border-white/[0.2] border-white/[0.5] w-[30rem] min-h-[23rem] rounded-xl p-6 border">
-            <CardItem
-              translateZ="50"
-              className="text-xl font-bold text-white dark:text-white text-center"
-            >
-              Relevant Coursework
-            </CardItem>
-            <div className="grid grid-cols-2 gap-4 mt-4">
-              {education.coursework.map((course, index) => (
-                <CardItem
-                  key={course}
-                  translateZ="60"
-                  className={`text-sm text-neutral-300 dark:text-neutral-300 hover:underline ${
-                    index < 2 ? "mt-4" : ""
-                  }`}
-                >
-                  {course}
-                </CardItem>
-              ))}
-            </div>
-          </CardBody>
-        </CardContainer>
+          </div>
+        ) : null}
       </div>
     </section>
   );

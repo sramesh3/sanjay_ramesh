@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { FaBars, FaTimes } from "react-icons/fa";
 import { profile } from "@/data/profile";
 
@@ -12,18 +13,19 @@ const SECTIONS = [
   { id: "skills", label: "Skills" },
   { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
-  { id: "chat", label: "Chat" },
 ];
 
 export default function Navbar() {
   const [active, setActive] = useState<string>("about");
   const [scrolled, setScrolled] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 28, restDelta: 0.001 });
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 24);
       const scrollPos = window.scrollY + window.innerHeight / 3;
-      for (let sec of SECTIONS) {
+      for (const sec of SECTIONS) {
         const el = document.getElementById(sec.id);
         if (el && el.offsetTop <= scrollPos) {
           setActive(sec.id);
@@ -36,6 +38,7 @@ export default function Navbar() {
 
   return (
     <nav className="fixed top-0 left-0 w-full z-50 px-4 pt-4">
+      <motion.div style={{ scaleX }} className="fixed left-0 top-0 h-0.5 w-full origin-left bg-sky-300" />
       <div
         className={`mx-auto flex max-w-6xl items-center justify-between rounded-full border px-4 py-3 text-white transition-all duration-300 md:px-6 ${
           scrolled
@@ -48,7 +51,7 @@ export default function Navbar() {
             {profile.name}
           </span>
           <span className="hidden text-xs text-slate-400 md:block">
-            Georgia Tech CS | AI, Mobile, Full-Stack
+            Georgia Tech M.S. CS | Applied AI + Product Engineering
           </span>
         </Link>
         <ul className="hidden items-center gap-2 md:flex">

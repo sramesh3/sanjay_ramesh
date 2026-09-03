@@ -35,7 +35,7 @@ export default function ScrollToTop() {
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.8 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 p-3 rounded-full bg-white text-gray-900 shadow-lg hover:transform hover:scale-110 transition-transform z-50"
+          className="fixed bottom-6 left-6 z-50 rounded-full bg-white p-3 text-gray-900 shadow-lg transition-transform hover:scale-110"
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
         >
@@ -44,4 +44,4 @@ export default function ScrollToTop() {
       )}
     </AnimatePresence>
   );
-} 
+}

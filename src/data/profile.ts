@@ -8,6 +8,7 @@ export interface ExperienceItem {
 export interface ProjectItem {
   title: string;
   description: string;
+  dateRange?: string;
   imageSrc: string;
   techStack: string[];
   highlights: string[];
@@ -17,8 +18,8 @@ export interface ProjectItem {
 export interface EducationItem {
   school: string;
   degree: string;
-  gpa: string;
-  graduation: string;
+  gpa?: string;
+  completion?: string;
   specializations: string[];
   coursework: string[];
 }
@@ -35,9 +36,9 @@ export interface SkillsData {
 export const profile = {
   name: "Sanjay Ramesh",
   headline:
-    "Computer Science student at Georgia Tech focused on mobile apps, web development, AI, and machine learning.",
+    "M.S. Computer Science student at Georgia Tech focused on machine learning, mobile apps, and applied AI.",
   about: [
-    "I’m a Computer Science student at Georgia Tech who loves turning ideas into real experiences, whether that’s crafting sleek mobile apps, building dynamic web interfaces, or diving into AI and ML experiments.",
+    "I’m an M.S. Computer Science student at Georgia Tech specializing in Machine Learning. I enjoy turning ideas into real experiences, from polished mobile apps and web interfaces to applied AI systems.",
     "I enjoy tackling tricky problems, writing clean and efficient code, and learning new technologies quickly.",
     "Outside of coding, I like playing sports and watching movies.",
   ],
@@ -53,29 +54,60 @@ export const profile = {
     linkedin: "https://linkedin.com/in/sanjayramesh1",
     github: "https://github.com/sramesh3",
   },
-  education: {
-    school: "Georgia Institute of Technology",
-    degree: "B.S. in Computer Science",
-    gpa: "4.0",
-    graduation: "May 2027",
-    specializations: ["Intelligence", "Information/Internetworks"],
-    coursework: [
-      "Data Structures & Algorithms",
-      "Object Oriented Programming",
-      "Mobile and Ubiquitous Computing",
-      "Computer Networking",
-      "Design and Analysis of Algorithms",
-      "Perception & Robotics",
-      "Objects and Design",
-      "Database Management",
-      "Systems & Networks",
-      "Intro to AI",
-      "Machine Learning",
-      "Computer Vision",
-      "Deep Learning",
-    ],
-  } satisfies EducationItem,
+  education: [
+    {
+      school: "Georgia Institute of Technology",
+      degree: "M.S. in Computer Science",
+      specializations: ["Machine Learning"],
+      coursework: [],
+    },
+    {
+      school: "Georgia Institute of Technology",
+      degree: "B.S. in Computer Science",
+      gpa: "4.0",
+      completion: "May 2026",
+      specializations: ["Intelligence", "Information/Internetworks"],
+      coursework: [
+        "Data Structures & Algorithms",
+        "Object Oriented Programming",
+        "Mobile and Ubiquitous Computing",
+        "Computer Networking",
+        "Design and Analysis of Algorithms",
+        "Perception & Robotics",
+        "Objects and Design",
+        "Database Management",
+        "Systems & Networks",
+        "Intro to AI",
+        "Machine Learning",
+        "Computer Vision",
+        "Deep Learning",
+        "Natural Language Processing",
+        "Knowledge-Based AI",
+      ],
+    },
+  ] satisfies EducationItem[],
   experience: [
+    {
+      title: "Graduate Teaching Assistant - CS 7470: Mobile and Ubiquitous Computing",
+      company: "Georgia Institute of Technology",
+      dateRange: "Aug 2026 - Present",
+      bullets: [
+        "Support 350+ students by grading assignments and projects, holding office hours, and helping students work through conceptual and technical challenges.",
+        "Collaborate with the instructional team to develop course questions, assignments, and supporting materials for Mobile and Ubiquitous Computing.",
+        "Mentor student project teams throughout the semester, advising on project scope, technical implementation, and iterative development.",
+      ],
+    },
+    {
+      title: "Software Engineer Intern",
+      company: "Adobe",
+      dateRange: "May 2026 - Aug 2026",
+      bullets: [
+        "Designed and built an end-to-end semantic file recommendation system for PDF Spaces on Adobe Acrobat iOS, embedding user documents and ranking candidates via cosine similarity to surface contextually relevant files.",
+        "Engineered an efficient vector retrieval pipeline using IVF clustering to reduce the search space for high-dimensional embeddings, enabling scalable on-device similarity search.",
+        "Prototyped and benchmarked retrieval approaches spanning MiniLM, TF-IDF, Apple's on-device embedding models, and Apple Intelligence APIs to evaluate relevance, latency, and integration tradeoffs.",
+        "Developed a file-similarity approach that drew interest from a Principal Scientist for use in an Acrobat voice-agent initiative.",
+      ],
+    },
     {
       title: "Test Automation Engineer & Product Owner Intern",
       company: "Cox Enterprises",
@@ -86,11 +118,11 @@ export const profile = {
       ],
     },
     {
-      title: "iOS Developer/Researcher - Project Lead",
-      company: "Brain Trauma Assessment Protocol",
+      title: "iOS Developer - Project Lead",
+      company: "Brain Trauma Assessment Protocol - AAC Team, Georgia Tech VIP",
       dateRange: "Aug 2024 - Dec 2025",
       bullets: [
-        "Led development of an Augmented and Alternative Communication (AAC) iOS application using SwiftUI, Core Data, and Firebase to support communication for individuals with sudden-onset aphasia.",
+        "Led development of an AAC iOS Swift app, mentoring a team of developers across varying experience levels.",
         "Collaborated with faculty researchers at Georgia State's CRADL to align system design with clinical requirements.",
         "Oversaw project timelines and deliverables for a cross-disciplinary team of developers and clinical researchers.",
         "Maintained a research log documenting code patterns and clinical trial requirements for iterative development.",
@@ -111,7 +143,8 @@ export const profile = {
     {
       title: "PopSign Generative Storybooks",
       description:
-        "A full-stack personalized story generation platform that creates ASL-aware storybooks with profile-driven AI customization.",
+        "A full-stack LLM system for real-time personalized, ASL-aware story generation.",
+      dateRange: "Jan 2026 - Present",
       imageSrc: "/images/Gemini.jpeg",
       techStack: [
         "Python",
@@ -122,16 +155,16 @@ export const profile = {
         "DynamoDB",
       ],
       highlights: [
-        "Extended a Georgia Tech research project into a full-stack personalized story generation system with a React frontend, AWS Lambda backend, and persistent storage using S3 and DynamoDB.",
-        "Integrated Google Gemini for controlled text generation, using profile-conditioned prompting and persistent user preference vectors to support cross-session personalization.",
-        "Developed constrained generation pipelines over a 500+ word ASL vocabulary to enforce linguistic constraints and improve output consistency.",
-        "Contributed to user study design focused on engagement, usability, and personalization across repeated interactions.",
+        "Implemented a full-stack LLM system with profile-conditioned prompting for real-time personalized story generation.",
+        "Built persistent user vectors and constrained generation over a 500+ word ASL vocabulary, reducing latency by 78%.",
+        "Achieved a 92 average SUS score in user studies and optimized models for research targeted for submission to ACM IUI.",
       ],
     },
     {
       title: "Vertebra Segmentation using Deep Learning",
       description:
         "A deep learning research project for vertebra segmentation across large-scale CT imaging data.",
+      dateRange: "Aug 2025 - Dec 2025",
       imageSrc: "/images/python.jpeg",
       techStack: [
         "PyTorch",
@@ -141,16 +174,16 @@ export const profile = {
         "HPC",
       ],
       highlights: [
-        "Developed CNN and Transformer-based models for vertebra segmentation on the CTSpine1K dataset, covering more than 1,000 CT scans and 24,000 vertebrae.",
-        "Built a PyTorch-based 3D-to-2D training pipeline and ran large-scale experiments on Georgia Tech's PACE-ICE GPU cluster.",
-        "Compared model architectures and training setups, including self-supervised pretraining with CT data from UC San Diego.",
-        "Evaluated segmentation performance using the Generalized Dice Score across multi-site clinical imaging data.",
+        "Developed CNN and Transformer models for vertebra segmentation on CTSpine1K, covering 1,000+ scans and 24,000+ vertebrae.",
+        "Built a PyTorch 3D-to-2D training pipeline and ran large-scale experiments on a GPU cluster.",
+        "Applied self-supervised pretraining on UC San Diego CT data and evaluated performance via Generalized Dice Score.",
       ],
     },
     {
       title: "SkillForge",
       description:
         "A web platform that connects students, mentors, and professionals, using AI-driven tagging to streamline skill discovery and matching.",
+      dateRange: "May 2025 - Aug 2025",
       imageSrc: "/images/azure.jpeg",
       techStack: [
         "Microsoft Azure",
@@ -160,9 +193,9 @@ export const profile = {
         "Hugging Face",
       ],
       highlights: [
-        "Co-developed a serverless, three-tier web application connecting students, mentors, and professionals on Microsoft Azure with independent scaling and isolated deployments for frontend, backend, and data layers.",
-        "Built a React frontend hosted in Azure Blob Storage and backend services in Azure Functions with API Gateway, integrating CI/CD pipelines via GitHub Actions to reduce deployment time by about 50%.",
-        "Integrated Hugging Face's bart-large-mnli zero-shot classification model for deterministic, low-latency tag generation, and leveraged Cosmos DB for scalable NoSQL data storage.",
+        "Co-developed a serverless three-tier web application on Azure with independent frontend, backend, and data layers.",
+        "Built a React frontend in Azure Blob Storage and backend services in Azure Functions with API Gateway, integrating GitHub Actions CI/CD to reduce deployment time by about 50%.",
+        "Integrated Hugging Face bart-large-mnli for low-latency zero-shot tag generation with Cosmos DB for scalable storage.",
       ],
     },
     {
@@ -190,6 +223,7 @@ export const profile = {
       title: "Sentiment Analysis of Amazon Reviews",
       description:
         "A scalable sentiment analysis model on the Amazon Review Polarity Dataset (34M+ reviews).",
+      dateRange: "Jan 2025 - May 2025",
       imageSrc: "/images/python.jpeg",
       techStack: [
         "Python",
@@ -200,9 +234,8 @@ export const profile = {
         "NLTK",
       ],
       highlights: [
-        "Developed a scalable sentiment analysis model on the Amazon Review Polarity Dataset using NLP techniques such as TF-IDF, Word2Vec, FastText, and BERT.",
-        "Implemented ML models including Logistic Regression, Naive Bayes, and Random Forest.",
-        "Optimized performance using F1-score, AUC-ROC, and confusion matrices.",
+        "Developed a scalable NLP pipeline for sentiment classification on the Amazon Review Polarity dataset (34M+ samples), using TF-IDF, Word2Vec, FastText, and BERT embeddings.",
+        "Trained and evaluated Logistic Regression, Naive Bayes, and Random Forest models using stratified cross-validation.",
       ],
     },
     {

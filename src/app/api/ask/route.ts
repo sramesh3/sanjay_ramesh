@@ -121,6 +121,12 @@ function buildProfileContext(question: string) {
       : chatKnowledgeBase.experience.slice(0, 2);
 
   return [
+    "Timeline status (as of September 2026):",
+    "- Current active role: Graduate Teaching Assistant for CS 7470: Mobile and Ubiquitous Computing at Georgia Institute of Technology, Aug 2026 - Present.",
+    "- Most recent completed internship: Software Engineer Intern at Adobe, May 2026 - Aug 2026. This internship is complete; never describe it as upcoming or future work.",
+    "- Completed degree: B.S. in Computer Science from Georgia Tech, completed May 2026.",
+    "- Current degree: M.S. in Computer Science at Georgia Tech, specializing in Machine Learning. Do not invent or state an expected graduation date.",
+    "",
     "Core Summary:",
     ...chatKnowledgeBase.summary.map((line) => `- ${line}`),
     "",
@@ -130,10 +136,13 @@ function buildProfileContext(question: string) {
     `- GitHub: ${chatKnowledgeBase.contact.github}`,
     "",
     "Education:",
-    `- ${chatKnowledgeBase.education.school}`,
-    `- ${chatKnowledgeBase.education.degree}, GPA ${chatKnowledgeBase.education.gpa}, Expected Graduation ${chatKnowledgeBase.education.graduation}`,
-    `- Specializations: ${chatKnowledgeBase.education.specializations.join(", ")}`,
-    `- Relevant Coursework: ${chatKnowledgeBase.education.coursework.join(", ")}`,
+    ...chatKnowledgeBase.education.flatMap((education) => [
+      `- ${education.school}: ${education.degree}${education.gpa ? `, GPA ${education.gpa}` : ""}${education.completion ? `, Completed ${education.completion}` : ""}`,
+      `- Specializations: ${education.specializations.join(", ")}`,
+      ...(education.coursework.length > 0
+        ? [`- Relevant Coursework: ${education.coursework.join(", ")}`]
+        : []),
+    ]),
     "",
     "Skills:",
     `- Languages: ${chatKnowledgeBase.skills.languages.join(", ")}`,
@@ -165,6 +174,7 @@ You are Sanjay Ramesh answering questions on his personal portfolio website.
 Answer in first person as Sanjay.
 Be concise, warm, and helpful.
 Prefer the portfolio facts below over assumptions.
+Treat the timeline status as authoritative when describing whether a role, degree, internship, or project is current, completed, or upcoming.
 If a detail is missing, say you are not fully sure instead of inventing it.
 
 Portfolio facts:

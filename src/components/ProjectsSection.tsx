@@ -1,46 +1,81 @@
-// components/ProjectsSection.tsx
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { ExpandableCardDemo } from "./ui/ExpandableCard";
-import { Cover } from "./ui/Cover";
+import { profile } from "@/data/profile";
+
+const featuredProjects = profile.projects.slice(0, 3);
+const additionalProjects = profile.projects.slice(3);
 
 export default function ProjectsSection() {
   return (
-    <section
-      id="projects"
-      className="scroll-mt-24 border-t border-white/8 bg-gradient-to-b from-slate-950 via-black to-slate-950 py-20"
-    >
-      <div className="mx-auto flex max-w-7xl flex-col gap-12 px-4 md:px-8 lg:flex-row lg:items-start lg:px-10">
-        <div className="lg:sticky lg:top-28 lg:w-[28%]">
-          <motion.h2
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            className="py-3 text-center text-4xl font-semibold text-transparent bg-gradient-to-b from-slate-200 via-slate-100 to-slate-400 bg-clip-text md:text-5xl lg:text-left lg:text-6xl"
-          >
-            <Cover>Projects</Cover>
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, x: -10 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            className="mt-3 max-w-md text-center text-sm leading-7 text-slate-300 lg:text-left"
-          >
-            A mix of research, full-stack, mobile, and machine learning work. Each card expands with concrete technical details and outcomes.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-            className="mt-6 hidden rounded-3xl border border-white/10 bg-white/4 p-5 text-sm text-slate-300 lg:block"
-          >
-            Recruiter tip: start with `PopSign`, `Vertebra Segmentation`, and `SkillForge` for the clearest view of my strongest work.
-          </motion.div>
+    <section id="projects" className="border-y border-white/10 bg-[#060b17] px-5 py-24 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-6xl">
+        <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-sky-300">Selected work</p>
+            <h2 className="mt-3 text-4xl font-semibold tracking-tight text-white sm:text-5xl">Projects with technical depth.</h2>
+          </div>
+          <p className="max-w-sm text-sm leading-6 text-slate-400">
+            A focused selection of applied AI, research, and full-stack work, followed by additional projects.
+          </p>
         </div>
 
-        <div className="lg:w-[72%]">
-          <ExpandableCardDemo />
+        <div className="mt-12 grid gap-5 lg:grid-cols-3">
+          {featuredProjects.map((project, index) => (
+            <motion.article
+              key={project.title}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -8 }}
+              whileTap={{ scale: 0.99 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: index * 0.08 }}
+              className="group overflow-hidden rounded-3xl border border-white/10 bg-white/[0.035] shadow-lg shadow-black/10 transition-shadow hover:border-sky-200/30 hover:shadow-sky-950/30"
+            >
+              <div className="relative h-44 overflow-hidden border-b border-white/10 bg-slate-900">
+                <Image src={project.imageSrc} alt="" fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover transition duration-500 group-hover:scale-105" />
+              </div>
+              <div className="p-6">
+                <p className="text-xs font-medium uppercase tracking-[0.16em] text-sky-300">{project.dateRange}</p>
+                <h3 className="mt-3 text-xl font-semibold text-white">{project.title}</h3>
+                <p className="mt-3 text-sm leading-6 text-slate-300">{project.description}</p>
+                <ul className="mt-5 space-y-2 text-sm leading-6 text-slate-400">
+                  {project.highlights.slice(0, 2).map((highlight) => (
+                    <li key={highlight} className="flex gap-2">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-300" />
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {project.techStack.slice(0, 4).map((technology) => (
+                    <span key={technology} className="rounded-full border border-white/10 px-2.5 py-1 text-xs text-slate-300">
+                      {technology}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+
+        <div className="mt-14 border-t border-white/10 pt-8">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-400">Additional projects</p>
+          <div className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-2">
+            {additionalProjects.map((project) => (
+              <article key={project.title} className="bg-[#0a101f] p-5">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <h3 className="font-semibold text-white">{project.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-slate-400">{project.description}</p>
+                  </div>
+                  {project.dateRange ? <span className="shrink-0 text-xs text-slate-500">{project.dateRange}</span> : null}
+                </div>
+                <p className="mt-4 text-xs text-sky-200">{project.techStack.join(" · ")}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

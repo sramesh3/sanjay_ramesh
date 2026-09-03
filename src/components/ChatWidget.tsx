@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { FormEvent, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 
 interface Message {
   role: "user" | "bot";
@@ -9,134 +9,83 @@ interface Message {
 }
 
 export default function ChatWidget() {
+  const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(false);
 
-  const handleSend = async () => {
+  const handleSend = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     const question = input.trim();
-    if (!question) return;
+    if (!question || loading) return;
 
     const nextMessages = [...messages, { role: "user" as const, content: question }];
-
     setMessages(nextMessages);
     setInput("");
     setLoading(true);
 
     try {
-      const res = await fetch("/api/ask", {
+      const response = await fetch("/api/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question, messages: nextMessages }),
       });
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(data.error || "Unable to fetch response.");
-      }
-
-      const { answer } = data;
-      setMessages((prev) => [...prev, { role: "bot", content: answer }]);
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Unable to fetch a response.");
+      setMessages((current) => [...current, { role: "bot", content: data.answer }]);
     } catch (error) {
-      const message =
-        error instanceof Error ? error.message : "Unable to fetch response.";
-
-      setMessages((prev) => [...prev, { role: "bot", content: `Error: ${message}` }]);
+      const message = error instanceof Error ? error.message : "Unable to fetch a response.";
+      setMessages((current) => [...current, { role: "bot", content: `Error: ${message}` }]);
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   };
 
   return (
-    <div className="mx-auto flex max-w-xl flex-col space-y-4 rounded-[2rem] border border-white/10 bg-slate-950/80 p-6 shadow-2xl shadow-black/30 backdrop-blur-md">
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="text-xs uppercase tracking-[0.24em] text-slate-400">Portfolio Assistant</p>
-          <h3 className="mt-1 text-lg font-semibold text-white">Ask Sanjay Bot</h3>
-        </div>
-        <div className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300">
-          Live
-        </div>
-      </div>
-      <div className="flex-1 space-y-3 overflow-y-auto max-h-96 rounded-2xl border border-white/8 bg-black/30 p-4">
-        {messages.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-white/10 bg-white/[0.03] p-5 text-sm leading-7 text-slate-400">
-            Ask about my projects, experience, coursework, technical skills, or what kind of work I enjoy most.
-          </div>
-        ) : null}
-        {messages.map((msg, idx) => (
-          <motion.div
-            key={idx}
-            initial={{ opacity: 0, x: msg.role === "bot" ? -20 : 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.3 }}
-            className={
-              msg.role === "user"
-                ? "flex items-center justify-end space-x-2"
-                : "flex items-center justify-start space-x-2"
-            }
+    <div className="fixed bottom-6 right-6 z-50">
+      <AnimatePresence>
+        {open ? (
+          <motion.section
+            initial={{ opacity: 0, y: 16, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.98 }}
+            id="portfolio-assistant"
+            className="mb-3 flex h-[min(34rem,calc(100vh-8rem))] w-[min(25rem,calc(100vw-3rem))] flex-col overflow-hidden rounded-3xl border border-white/15 bg-slate-950 shadow-2xl shadow-black/50"
+            aria-label="Portfolio assistant"
           >
-            {msg.role === "bot" && (
-              <img
-                src="images/profile.jpeg"
-                alt="Bot Profile"
-                width={32}
-                height={32}
-                className="rounded-full border border-slate-600"
-              />
-            )}
-            <span
-              className={
-                `inline-block max-w-[85%] px-4 py-3 rounded-2xl whitespace-pre-wrap text-white shadow-md leading-6` +
-                (msg.role === "user"
-                  ? " bg-blue-500"
-                  : " bg-slate-800")
-              }
-            >
-              {msg.content}
-            </span>
-            {msg.role === "user" && (
-              <img
-                src="images/user.jpeg"
-                alt="User Profile"
-                width={32}
-                height={32}
-                className="rounded-full border border-slate-600"
-              />
-            )}
-          </motion.div>
-        ))}
-      </div>
-
-      <div className="flex items-center space-x-2">
-        <motion.textarea
-          rows={2}
-          value={input}
-          onChange={(e) => setInput(e.currentTarget.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && !e.shiftKey) {
-              e.preventDefault();
-              void handleSend();
-            }
-          }}
-          className="flex-1 resize-none rounded-2xl border border-white/8 bg-black/25 p-3 text-white focus:ring-2 focus:ring-blue-500 focus:outline-none"
-          placeholder="Ask about my projects, experience, or skills..."
-          disabled={loading}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.3 }}
-        />
-        <motion.button
-          onClick={handleSend}
-          disabled={loading}
-          className="rounded-2xl bg-blue-600 px-4 py-3 text-white shadow-md hover:bg-blue-700 disabled:opacity-50 focus:ring-2 focus:ring-blue-500 focus:outline-none"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          {loading ? "…" : "Send"}
-        </motion.button>
-      </div>
+            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+              <div>
+                <p className="text-sm font-semibold text-white">Ask Sanjay</p>
+                <p className="text-xs text-slate-400">Portfolio assistant</p>
+              </div>
+              <button onClick={() => setOpen(false)} className="rounded-full p-2 text-slate-400 transition hover:bg-white/10 hover:text-white" aria-label="Close portfolio assistant">Close</button>
+            </div>
+            <div className="flex-1 space-y-3 overflow-y-auto p-4">
+              {messages.length === 0 ? (
+                <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-4 text-sm leading-6 text-slate-300">
+                  Ask about my experience, projects, coursework, or technical interests.
+                </div>
+              ) : null}
+              {messages.map((message, index) => (
+                <div key={`${message.role}-${index}`} className={message.role === "user" ? "flex justify-end" : "flex justify-start"}>
+                  <p className={message.role === "user" ? "max-w-[88%] rounded-2xl rounded-br-md bg-sky-400 px-3 py-2 text-sm leading-6 text-slate-950" : "max-w-[88%] whitespace-pre-wrap rounded-2xl rounded-bl-md bg-white/[0.08] px-3 py-2 text-sm leading-6 text-slate-200"}>
+                    {message.content}
+                  </p>
+                </div>
+              ))}
+              {loading ? <p className="text-sm text-slate-400">Thinking...</p> : null}
+            </div>
+            <form onSubmit={handleSend} className="flex gap-2 border-t border-white/10 p-3">
+              <label className="sr-only" htmlFor="chat-question">Ask a question</label>
+              <input id="chat-question" value={input} onChange={(event) => setInput(event.target.value)} disabled={loading} placeholder="Ask about my work..." className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-sm text-white outline-none placeholder:text-slate-500 focus:border-sky-300/50" />
+              <button type="submit" disabled={loading || !input.trim()} className="rounded-xl bg-sky-400 px-3 py-2 text-sm font-semibold text-slate-950 transition hover:bg-sky-300 disabled:cursor-not-allowed disabled:opacity-50">Send</button>
+            </form>
+          </motion.section>
+        ) : null}
+      </AnimatePresence>
+      <button onClick={() => setOpen((current) => !current)} className="ml-auto flex items-center gap-2 rounded-full border border-sky-200/20 bg-sky-400 px-4 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-sky-950/40 transition hover:bg-sky-300" aria-expanded={open} aria-controls="portfolio-assistant">
+        {open ? "Close chat" : "Ask Sanjay"}
+      </button>
     </div>
   );
 }

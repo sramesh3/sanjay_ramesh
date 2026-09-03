@@ -5,7 +5,6 @@ import ProjectsSection from "@/components/ProjectsSection";
 import SkillsSection from "@/components/SkillsSection";
 import EducationSection from "@/components/EducationSection";
 import ContactSection from "@/components/ContactSection";
-import ChatSection from "@/components/ChatSection";
 
 
 export default function HomePage() {
@@ -17,7 +16,6 @@ export default function HomePage() {
       <SkillsSection />
       <EducationSection />
       <ContactSection />
-      <ChatSection />
     </main>
   );
 }

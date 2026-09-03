@@ -4,6 +4,7 @@ import "./globals.css";
 
 import Navbar from "@/components/Navbar";
 import ScrollToTop from "@/components/ScrollToTop";
+import ChatWidget from "@/components/ChatWidget";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,8 +17,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sanjay Ramesh Portfolio",
-  description: "iOS Developer • React Frontend • ML Enthusiast",
+  title: "Sanjay Ramesh | Applied AI and Software Engineer",
+  description: "Georgia Tech M.S. Computer Science student building applied AI, iOS, and full-stack software systems.",
   icons: {
     icon: '/favicon.ico',
   },
@@ -41,6 +42,7 @@ export default function RootLayout({
           {children}
         </main>
         <ScrollToTop />
+        <ChatWidget />
       </body>
     </html>
   );
