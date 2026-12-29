@@ -10,11 +10,31 @@ import {
   Volume2,
   VolumeX,
   FastForward,
+  Menu,
+  X,
+  ArrowLeft,
 } from "lucide-react";
 import Link from "next/link";
 import { Mark, Wordmark } from "./Brand";
 import { createSound } from "./sound";
 import VaultStage from "./VaultStage";
+
+import Travel, { Trip } from "./Travel";
+import Exhibit from "./Exhibit";
+import {
+  anticipate,
+  cameras,
+  defaultIndex,
+  destinations,
+  Go,
+  isRoom,
+  path,
+  Place,
+  resolve,
+  rooms,
+  sizeOf,
+} from "./destinations";
+import "./tour.css";
 
 const views = [
   {
@@ -38,18 +58,21 @@ const views = [
     link: "projects",
     cta: "View projects",
   },
-];
-const classic = [
-  "about",
-  "experience",
-  "projects",
-  "skills",
-  "education",
-  "contact",
-];
+] as const;
+
+function remember() {
+  try {
+    sessionStorage.setItem("collection-entered", "1");
+  } catch {}
+}
 
 export default function Collection({ headline }: { headline: string }) {
-  const [scene, setScene] = useState("vault");
+  const [place, setPlace] = useState<Place>({ scene: "vault", index: 0 });
+  const { scene, index: item } = place;
+  const room = isRoom(scene);
+  const [menu, setMenu] = useState(false);
+  const [trip, setTrip] = useState<Trip | null>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const [lights, setLights] = useState(false);
   const [missing, setMissing] = useState(false);
   const [sound, setSound] = useState(false);
@@ -60,36 +83,60 @@ export default function Collection({ headline }: { headline: string }) {
   const opening = scene === "opening";
   const inside = index >= 0;
 
-  const navigate = useCallback((key: string) => {
-    if (key === "vault") setLights(false);
-    if (key !== "vault") {
-      try {
-        sessionStorage.setItem("collection-entered", "1");
-      } catch {}
-    }
-    history.pushState(null, "", "#" + key);
-    setScene(key);
-  }, []);
+  const finish = useCallback(() => {
+    if (trip) setPlace(trip.to);
+    setTrip(null);
+    audio.current?.quiet();
+  }, [trip]);
+  const navigate = useCallback<Go>(
+    (next, i = defaultIndex(next)) => {
+      setMenu(false);
+      const to = { scene: next, index: i };
+      if (next === scene && item === i) return;
+      if (next === "vault") setLights(false);
+      else remember();
+      history.pushState(null, "", path(next, i));
+      const lounge =
+        (scene === "about" || scene === "contact") &&
+        (next === "about" || next === "contact");
+      const travel =
+        next !== scene &&
+        next !== "vault" &&
+        !lounge &&
+        (room || isRoom(next)) &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (travel) {
+        const door = inside && next === "experience";
+        anticipate(next, i);
+        audio.current?.travel(door);
+        setTrip({ to, door });
+      } else {
+        audio.current?.click();
+        setPlace(to);
+      }
+    },
+    [scene, item, room, inside],
+  );
   const arrive = useCallback(() => {
     audio.current?.quiet();
-    navigate("showroom");
-  }, [navigate]);
+    remember();
+    history.pushState(null, "", path("showroom"));
+    setPlace({ scene: "showroom", index: 0 });
+  }, []);
   const play = useCallback(() => audio.current?.engage(), []);
   useEffect(() => {
     function restore(event?: HashChangeEvent) {
-      const key = location.hash.slice(1);
-      if (classic.includes(key)) return location.replace("/portfolio#" + key);
       let entered = false;
       try {
         entered = !!sessionStorage.getItem("collection-entered");
       } catch {}
-      setScene(
-        views.some((v) => v.key === key) || key === "vault"
-          ? key
-          : entered && !event
-            ? "showroom"
-            : "vault",
-      );
+      const restored = resolve(location.hash, entered && !event);
+      if (restored.scene !== "vault") remember();
+      else setLights(false);
+      audio.current?.quiet();
+      setMenu(false);
+      setTrip(null);
+      setPlace(restored);
     }
     restore();
     window.addEventListener("hashchange", restore);
@@ -100,25 +147,53 @@ export default function Collection({ headline }: { headline: string }) {
     };
   }, []);
   useEffect(() => {
-    if (inside) intro.current?.focus({ preventScroll: true });
+    if (!trip) intro.current?.focus({ preventScroll: true });
+  }, [scene, trip]);
+  useEffect(() => {
     function keydown(e: KeyboardEvent) {
       if (
-        e.target instanceof HTMLInputElement ||
+        e.defaultPrevented ||
+        (e.target instanceof Element &&
+          e.target.closest(".ask,input,textarea,select,[contenteditable]")) ||
         e.altKey ||
         e.metaKey ||
         e.ctrlKey
       )
         return;
-      if (e.key === "Escape" && opening) arrive();
-      if (!inside) return;
-      if (e.key === "ArrowRight")
-        navigate(views[(index + 1) % views.length].key);
-      if (e.key === "ArrowLeft")
-        navigate(views[(index + views.length - 1) % views.length].key);
+      if (e.key === "Escape") {
+        if (menu) {
+          setMenu(false);
+          menuButton.current?.focus();
+        } else if (trip) finish();
+        else if (opening) arrive();
+        else if (room) navigate("showroom");
+        return;
+      }
+      if (trip || menu || (!inside && !room)) return;
+      const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+      if (room) {
+        const count = sizeOf(scene);
+        if (count > 1) navigate(scene, (item + count + step) % count);
+      } else
+        navigate(cameras[(index + cameras.length + step) % cameras.length]);
     }
     window.addEventListener("keydown", keydown);
     return () => window.removeEventListener("keydown", keydown);
-  }, [arrive, index, inside, opening, navigate]);
+  }, [
+    arrive,
+    finish,
+    index,
+    inside,
+    item,
+    menu,
+    navigate,
+    opening,
+    room,
+    scene,
+    trip,
+  ]);
   function toggleAudio() {
     if (audio.current) {
       audio.current.stop();
@@ -130,155 +205,226 @@ export default function Collection({ headline }: { headline: string }) {
     setSound(!!audio.current);
   }
   function change(step: number) {
-    audio.current?.click();
     navigate(views[(index + step + views.length) % views.length].key);
   }
   return (
     <main
-      className={`collection ${inside ? "inside" : opening ? "opening" : "closed"}`}
+      className={`collection ${room ? "inside visiting" : inside ? "inside" : opening ? "opening" : "closed"}`}
     >
-      <div id="room" aria-hidden="true">
-        <div className="composition">
-          <picture>
-            <source
-              media="(max-aspect-ratio: 1/1)"
-              srcSet="/collection/hall-tall.webp"
-            />
-            <img
-              id="hero-car"
-              src="/collection/hall.webp"
-              alt=""
-              onError={() => setMissing(true)}
-              onLoad={() => setMissing(false)}
-              style={{ visibility: missing ? "hidden" : "visible" }}
-            />
-          </picture>
-          {!missing && (
-            <div
-              className={"headlamps " + (lights && index === 0 ? "lit" : "")}
-            >
-              <i />
-              <i />
+      <div
+        className={trip && place !== trip.to ? "tour departure" : "tour"}
+        inert={!!trip}
+      >
+        {!room && (
+          <div id="room" aria-hidden="true">
+            <div className="composition">
+              <picture>
+                <source
+                  media="(max-aspect-ratio: 1/1)"
+                  srcSet="/collection/hall-tall.webp"
+                />
+                <img
+                  id="hero-car"
+                  src="/collection/hall.webp"
+                  alt=""
+                  onError={() => setMissing(true)}
+                  onLoad={() => setMissing(false)}
+                  style={{ visibility: missing ? "hidden" : "visible" }}
+                />
+              </picture>
+              {!missing && (
+                <div
+                  className={
+                    "headlamps " + (lights && index === 0 ? "lit" : "")
+                  }
+                >
+                  <i />
+                  <i />
+                </div>
+              )}
             </div>
+            {index > 0 && <div key={view.key} className={"cut " + view.key} />}
+          </div>
+        )}
+        {!room && !inside && (
+          <VaultStage opening={opening} play={play} onEnter={arrive} />
+        )}
+        {!room && <div className="shade" />}
+        {index === 0 && !missing && (
+          <div className="composition points">
+            {(["experience", "projects", "skills"] as const).map((key) => (
+              <button
+                key={key}
+                className={"pin " + key}
+                onFocus={() => anticipate(key)}
+                onPointerEnter={() => anticipate(key)}
+                onClick={() => navigate(key)}
+              >
+                <span>{key}</span>
+              </button>
+            ))}
+          </div>
+        )}
+        {room && (
+          <div
+            ref={intro}
+            className="destination"
+            tabIndex={-1}
+            aria-label={rooms[scene]}
+            role="region"
+          >
+            <Exhibit room={scene} index={item} go={navigate} />
+          </div>
+        )}
+        <header className={"topline" + (menu ? " expanded" : "")}>
+          {room ? (
+            <button className="home-link" onClick={() => navigate("showroom")}>
+              <ArrowLeft size={18} /> Showroom
+            </button>
+          ) : inside ? (
+            <button
+              className="brand"
+              onClick={() => navigate("vault")}
+              aria-label="Return to vault"
+            >
+              <Mark />
+            </button>
+          ) : (
+            <Mark />
+          )}
+          {(inside || room) && (
+            <>
+              <button
+                ref={menuButton}
+                className="directory"
+                aria-expanded={menu}
+                aria-controls="places"
+                onClick={() => setMenu(!menu)}
+              >
+                {menu ? <X size={18} /> : <Menu size={18} />} Explore
+              </button>
+              <nav aria-label="Portfolio" id="places">
+                {destinations.map((key) => (
+                  <a
+                    key={key}
+                    aria-current={key === scene ? "page" : undefined}
+                    href={path(key)}
+                    onFocus={() => anticipate(key)}
+                    onPointerEnter={() => anticipate(key)}
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+                        return;
+                      e.preventDefault();
+                      navigate(key);
+                    }}
+                  >
+                    {key}
+                    <small>{rooms[key]}</small>
+                  </a>
+                ))}
+              </nav>
+            </>
+          )}
+          <Link className="classic-link" href="/portfolio" prefetch={false}>
+            Classic portfolio <ArrowUpRight size={17} />
+          </Link>
+        </header>
+        {!room && !inside && (
+          <div className="identity" inert={opening}>
+            <div className="eyebrow">Private collection</div>
+            <Wordmark />
+            <p>
+              Software Engineer <i /> Applied AI
+            </p>
+            <button
+              className="primary"
+              onClick={() => setPlace({ scene: "opening", index: 0 })}
+            >
+              Enter the collection <ArrowRight size={20} />
+            </button>
+          </div>
+        )}
+        {opening && (
+          <button className="skip" onClick={arrive}>
+            Skip intro <FastForward size={15} />
+          </button>
+        )}
+        {inside && (
+          <>
+            <div className="caption" key={scene} tabIndex={-1} ref={intro}>
+              <div className="eyebrow">
+                {index === 0 ? "Software engineering & applied AI" : view.label}
+              </div>
+              <h1>{view.title}</h1>
+              {index === 0 && <p>{headline}</p>}
+              <button className="primary" onClick={() => navigate(view.link)}>
+                {view.cta} <ArrowRight size={18} />
+              </button>
+              {index === 0 && (
+                <button
+                  className="secondary"
+                  onClick={() => navigate("projects")}
+                >
+                  Projects <ArrowUpRight size={16} />
+                </button>
+              )}
+            </div>
+            <div className="angles" role="group" aria-label="Camera views">
+              <button onClick={() => change(-1)} aria-label="Previous camera">
+                <ChevronLeft />
+              </button>
+              <span aria-live="polite">
+                0{index + 1} <b>/</b> 03 <em>{view.label}</em>
+              </span>
+              <button onClick={() => change(1)} aria-label="Next camera">
+                <ChevronRight />
+              </button>
+            </div>
+          </>
+        )}
+        <div className="tools">
+          <button onClick={toggleAudio} aria-pressed={sound} aria-label="Sound">
+            {sound ? <Volume2 size={19} /> : <VolumeX size={19} />}
+            <span>Sound {sound ? "on" : "off"}</span>
+          </button>
+          {index === 0 && !missing && (
+            <button
+              className="beams"
+              aria-pressed={lights}
+              aria-label="High beams"
+              title="High beams"
+              onClick={() => {
+                audio.current?.click();
+                setLights(!lights);
+              }}
+            >
+              <svg
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+              >
+                <path d="M11 5Q8 12 11 19C26 19 26 5 11 5ZM2 6H7M1 10H6M1 14H6M2 18H7" />
+              </svg>
+              <span>High beams</span>
+            </button>
+          )}
+          {inside && (
+            <button
+              className="replay"
+              onClick={() => navigate("vault")}
+              aria-label="Replay entrance"
+            >
+              <RotateCcw size={17} />
+              <span>Replay</span>
+            </button>
           )}
         </div>
-        {index > 0 && <div key={view.key} className={"cut " + view.key} />}
       </div>
-      {!inside && <VaultStage opening={opening} play={play} onEnter={arrive} />}
-      <div className="shade" />
-      <header className="topline">
-        {inside ? (
-          <button
-            className="brand"
-            onClick={() => navigate("vault")}
-            aria-label="Return to vault"
-          >
-            <Mark />
-          </button>
-        ) : (
-          <Mark />
-        )}
-        {inside && (
-          <nav aria-label="Portfolio">
-            {classic.map((key) => (
-              <Link key={key} href={"/portfolio#" + key}>
-                {key}
-              </Link>
-            ))}
-          </nav>
-        )}
-        <Link className="classic-link" href="/portfolio" prefetch={false}>
-          Classic portfolio <ArrowUpRight size={17} />
-        </Link>
-      </header>
-      {!inside && (
-        <div className="identity" inert={opening}>
-          <div className="eyebrow">Private collection</div>
-          <Wordmark />
-          <p>
-            Software Engineer <i /> Applied AI
-          </p>
-          <button className="primary" onClick={() => setScene("opening")}>
-            Enter the collection <ArrowRight size={20} />
-          </button>
-        </div>
-      )}
-      {opening && (
-        <button className="skip" onClick={arrive}>
-          Skip intro <FastForward size={15} />
-        </button>
-      )}
-      {inside && (
-        <>
-          <div className="caption" key={scene} tabIndex={-1} ref={intro}>
-            <div className="eyebrow">
-              {index === 0 ? "Software engineering & applied AI" : view.label}
-            </div>
-            <h1>{view.title}</h1>
-            {index === 0 && <p>{headline}</p>}
-            <Link className="primary" href={"/portfolio#" + view.link}>
-              {view.cta} <ArrowRight size={18} />
-            </Link>
-            {index === 0 && (
-              <Link className="secondary" href="/portfolio#projects">
-                Projects <ArrowUpRight size={16} />
-              </Link>
-            )}
-          </div>
-          <div className="angles" role="group" aria-label="Camera views">
-            <button onClick={() => change(-1)} aria-label="Previous camera">
-              <ChevronLeft />
-            </button>
-            <span aria-live="polite">
-              0{index + 1} <b>/</b> 03 <em>{view.label}</em>
-            </span>
-            <button onClick={() => change(1)} aria-label="Next camera">
-              <ChevronRight />
-            </button>
-          </div>
-        </>
-      )}
-      <div className="tools">
-        <button onClick={toggleAudio} aria-pressed={sound} aria-label="Sound">
-          {sound ? <Volume2 size={19} /> : <VolumeX size={19} />}
-          <span>Sound {sound ? "on" : "off"}</span>
-        </button>
-        {index === 0 && !missing && (
-          <button
-            className="beams"
-            aria-pressed={lights}
-            aria-label="High beams"
-            title="High beams"
-            onClick={() => {
-              audio.current?.click();
-              setLights(!lights);
-            }}
-          >
-            <svg
-              width="21"
-              height="21"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              strokeLinecap="round"
-            >
-              <path d="M11 5Q8 12 11 19C26 19 26 5 11 5ZM2 6H7M1 10H6M1 14H6M2 18H7" />
-            </svg>
-            <span>High beams</span>
-          </button>
-        )}
-        {inside && (
-          <button
-            className="replay"
-            onClick={() => navigate("vault")}
-            aria-label="Replay entrance"
-          >
-            <RotateCcw size={17} />
-            <span>Replay</span>
-          </button>
-        )}
-      </div>
+      <Travel trip={trip} reveal={setPlace} finish={finish} />
     </main>
   );
 }

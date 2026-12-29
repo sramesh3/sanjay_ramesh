@@ -30,3 +30,7 @@ New original OpenAI image generation outputs, under the same terms and automotiv
 | bench.webp | Engine with six registered inspection points | 9f9b82f5-6c6d-48c4-90e7-6c2df6955ff1 |
 | lounge.webp | Lounge with car through window and open book | 566f9620-9c5c-42b8-a0d8-72d0e5cdcfea |
 | heritage.webp | Two museum bays, car centers at 27% and 73% | d2c9f1c3-15c0-4efe-9ec4-636312abd53b |
+| console.webp | Portrait console, glass bounds 6–94% horizontal and 16–81% vertical | 97fe3685-f732-4dd1-85dd-ef2ec4d3c0f9 |
+| threshold.webp | Open door, approach to the dashboard | af86cf3b-08a9-4bd2-a8e3-ff4e9ce8be3b |
+
+The service passage is drawn by the original WebGL shader in passage.ts. Wind tunnel ribbons are original SVG paths. Both are illustrative.

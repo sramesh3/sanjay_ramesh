@@ -10,6 +10,8 @@ if (
     "wheel",
     "rear",
     "cockpit",
+    "console",
+    "threshold",
     "aero",
     "green",
     "silver",

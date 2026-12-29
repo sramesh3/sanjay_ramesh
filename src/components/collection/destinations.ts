@@ -60,7 +60,10 @@ export const carShots = ["aero", "green", "silver"];
 export function plateFor(scene: Scene, index: number) {
   switch (scene) {
     case "experience":
-      return "cockpit";
+      return typeof window !== "undefined" &&
+        window.matchMedia("(max-aspect-ratio: 1/1)").matches
+        ? "console"
+        : "cockpit";
     case "projects":
       return carShots[index % carShots.length];
     case "skills":

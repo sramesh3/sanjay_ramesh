@@ -1,0 +1,1035 @@
+.tour,
+.destination,
+.travel,
+.door-shot,
+.travel canvas,
+.exhibit,
+.gallery,
+.vehicle,
+.streamlines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.destination {
+  outline: none;
+  background: #080808;
+}
+.tour .topline {
+  z-index: 3;
+}
+.home-link,
+.directory,
+.air,
+.expand,
+.courses,
+.pages,
+.instrument,
+.instrument label,
+.tuner,
+.tuner > button,
+.author,
+.addresses a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 650;
+  font-size: 14px;
+}
+.directory,
+.topline nav small {
+  display: none;
+}
+.topline nav [aria-current],
+.pages [aria-pressed="true"],
+.air[aria-pressed="true"] svg {
+  color: var(--amber);
+}
+.home-link,
+.directory {
+  min-height: 44px;
+}
+.points {
+  pointer-events: none;
+}
+.pin,
+.inspection {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: white;
+}
+.pin:before,
+.inspection:before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #ffcc8f;
+  background: #0d0b0990;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 4px #1115,
+    0 1px 14px #0008;
+  transition:
+    transform 0.28s,
+    background 0.28s;
+}
+.pin:after {
+  content: "";
+  background: var(--amber);
+  border-radius: 100%;
+  width: 6px;
+  height: 6px;
+  position: absolute;
+}
+.pin span,
+.inspection span {
+  position: absolute;
+  bottom: calc(50% + var(--leader, 5vh));
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  font-weight: 650;
+  text-transform: capitalize;
+  background: #0b0a09c7;
+  backdrop-filter: blur(10px);
+  border: 1px solid #ffefd343;
+  padding: 7px 14px;
+  border-radius: 24px;
+  white-space: nowrap;
+  transition: color 0.25s;
+}
+.pin span:before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  width: 1px;
+  height: calc(var(--leader, 5vh) - 9px);
+  background: #ffe0b5ac;
+  left: 50%;
+}
+.pin:hover:before,
+.pin:focus-visible:before {
+  transform: scale(1.38);
+  background: #483220;
+}
+.pin.experience {
+  left: 65%;
+  top: 42%;
+  --leader: 9vh;
+}
+.pin.projects {
+  left: 43%;
+  top: 53%;
+  --leader: 11vh;
+}
+.pin.skills {
+  left: 61%;
+  top: 65%;
+}
+.pin.skills span {
+  bottom: auto;
+  top: calc(50% + 5vh);
+}
+.pin.skills span:before {
+  bottom: 100%;
+  top: auto;
+}
+@media (max-width: 930px) {
+  .tour .directory {
+    display: flex;
+  }
+  .tour .topline nav {
+    display: none;
+  }
+  .tour .expanded nav {
+    display: flex;
+    position: absolute;
+    top: 105%;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: min(400px, 100%);
+    background: #100f0ef7;
+    border: 1px solid #ffffff36;
+    backdrop-filter: blur(16px);
+    padding: 6px 20px;
+    max-height: 70dvh;
+    overflow: auto;
+    border-radius: 8px;
+  }
+  .tour .expanded nav a {
+    padding: 15px 0;
+    justify-content: space-between;
+    border-bottom: 1px solid #ffffff22;
+  }
+  .expanded nav small {
+    display: block;
+    color: #c6c4c0;
+    text-transform: none;
+  }
+  .tour .topline button,
+  .tour .classic-link {
+    font-size: 12px;
+    gap: 4px;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .pin.experience {
+    left: 62%;
+    top: 50%;
+    --leader: 5vh;
+  }
+  .pin.projects {
+    left: 33%;
+    top: 53%;
+    --leader: 5vh;
+  }
+  .pin.skills {
+    left: 54%;
+    top: 57%;
+  }
+  .pin.skills span {
+    top: calc(50% + 3vh);
+    --leader: 3vh;
+  }
+  .pin span {
+    font-size: 11px;
+    padding: 6px 11px;
+  }
+}
+@media (max-width: 370px) {
+  .tour .directory svg,
+  .tour .home-link svg {
+    display: none;
+  }
+}
+/* The door insert masks the cut from the exterior to the dashboard. */
+.travel {
+  z-index: 4;
+  animation: pass 1.65s both;
+}
+.travel canvas {
+  background: transparent;
+}
+.travel:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #080808;
+  animation: veil 1.65s both;
+}
+.travel.boarding,
+.travel.boarding:before {
+  animation-duration: 1.55s;
+}
+.door-shot {
+  background: center/cover url(/collection/threshold.webp);
+  transform-origin: 74% 36%;
+  animation: step-in 1.55s both;
+}
+.travel .skip {
+  padding: 0 18px;
+  background: #0a0909db;
+  border-radius: 30px;
+  color: white;
+}
+.departure #room {
+  transform-origin: 65% 42%;
+  animation: approach 0.55s ease-in both;
+}
+.departure .points,
+.departure .caption {
+  opacity: 0;
+  visibility: hidden;
+}
+@keyframes pass {
+  0% {
+    opacity: 0;
+  }
+  22%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes veil {
+  0%,
+  34% {
+    opacity: 1;
+  }
+  54%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes approach {
+  to {
+    transform: scale(1.65);
+  }
+}
+@keyframes step-in {
+  0% {
+    transform: scale(1.02);
+  }
+  30% {
+    opacity: 1;
+  }
+  49% {
+    opacity: 1;
+    filter: brightness(0.83);
+  }
+  75%,
+  100% {
+    opacity: 0;
+    transform: scale(2.35);
+    filter: brightness(0.15);
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .door-shot {
+    background-position: 68% center;
+  }
+}
+
+/* A second camera preserves the console's bezel in portrait orientation. */
+.dash {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  width: clamp(100vw, 193dvh, 116vw);
+  height: clamp(84dvh, 62vw, 111dvh);
+  background: center/100% 100% url(/collection/cockpit.webp);
+}
+.glass,
+.editorial {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.glass {
+  left: 35.15%;
+  top: 21.8%;
+  width: 58.9%;
+  height: 57.3%;
+  padding: 0 2.6%;
+  border-radius: 1.3vw;
+  background: linear-gradient(125deg, #18191c, #090b0e 63%, #141517);
+  box-shadow: inset 0 0 30px #0009;
+  animation: ignite 0.65s both;
+}
+@keyframes ignite {
+  0% {
+    opacity: 0;
+    clip-path: inset(49.8% 5%);
+  }
+  24% {
+    opacity: 1;
+    clip-path: inset(49.7% 0);
+  }
+  100% {
+    clip-path: inset(0);
+  }
+}
+.instrument,
+.tuner,
+.addresses a {
+  justify-content: space-between;
+  flex: none;
+}
+.instrument {
+  padding: clamp(3px, 0.6dvh, 12px) 0;
+  border-bottom: 1px solid #ffffff2e;
+}
+.instrument h1,
+.museum-label {
+  color: var(--amber);
+  font-size: clamp(10px, 0.83vw, 15px);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 750;
+}
+.instrument h1 b {
+  color: #b7b6b2;
+  letter-spacing: 0.06em;
+  margin-left: 1em;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.instrument label {
+  position: relative;
+  min-height: 40px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.instrument label:hover,
+.instrument label:focus-within,
+.expand,
+.courses:hover {
+  color: var(--amber);
+}
+.instrument label:focus-within {
+  outline: 1px solid;
+}
+.instrument select {
+  position: absolute;
+  inset: 0;
+  max-width: 100%;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.reader,
+.catalog {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #ccab80 #ffffff10;
+  min-height: 0;
+  animation: read-in 0.34s ease-out both;
+  outline-offset: 2px;
+}
+.reader {
+  padding: clamp(14px, 2.2dvh, 34px) 10px 1em 0;
+  line-height: 1.58;
+  font-size: clamp(15px, 1.1vw, 21px);
+  color: #e6e5e3;
+}
+.glass .reader {
+  flex: 1;
+}
+.reader:focus-visible,
+.catalog:focus-visible {
+  outline: 1px solid #ffbc7077;
+}
+@keyframes read-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.reader h2,
+.gallery h2 {
+  color: var(--white);
+  font-size: clamp(29px, 3.65vw, 78px);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  font-weight: 550;
+  text-wrap: balance;
+}
+.glass h2 {
+  font-size: clamp(24px, 2.28vw, 48px);
+}
+.glass h3 {
+  color: var(--amber);
+  font-weight: 650;
+  margin-top: 0.4em;
+  font-size: 1.09em;
+  line-height: 1.38;
+}
+.glass .period {
+  color: #b4b4b6;
+  font-size: 0.88em;
+  margin: 0.4em 0 0.95em;
+}
+.notes li {
+  position: relative;
+  padding-left: 1.08em;
+  margin-bottom: 0.56em;
+}
+.notes li:before {
+  position: absolute;
+  content: "";
+  background: var(--amber);
+  left: 0;
+  top: 0.71em;
+  width: 0.38em;
+  height: 2px;
+}
+.tuner {
+  border-top: 1px solid #ffffff2e;
+  gap: 4%;
+}
+.tuner > div {
+  display: flex;
+  flex: 1;
+  max-width: 330px;
+}
+.tuner button {
+  height: clamp(44px, 6.4dvh, 74px);
+  justify-content: center;
+}
+.tuner > button {
+  width: 40px;
+}
+.tuner > div button {
+  flex: 1;
+  padding: 0 2px;
+}
+.tuner > div button:before {
+  content: "";
+  display: block;
+  background: #ffffff39;
+  height: 3px;
+}
+.tuner [aria-current]:before,
+.tuner button:hover:before {
+  background: var(--amber);
+  box-shadow: 0 0 9px #ffbc704d;
+}
+@media (max-aspect-ratio: 1/1) {
+  .dash {
+    width: 100%;
+    height: 100%;
+    background-image: url(/collection/console.webp);
+  }
+  .glass {
+    left: 6.5%;
+    width: 86.8%;
+    top: 16.5%;
+    height: 64.4%;
+    border-radius: 3vw;
+    padding: 0 4%;
+  }
+}
+@media (max-height: 620px) and (orientation: landscape) {
+  .dash {
+    width: 97vw;
+    height: 118dvh;
+  }
+  .glass {
+    width: 59%;
+    left: 35%;
+    top: 22%;
+    height: 56%;
+  }
+  .glass .instrument,
+  .glass .reader {
+    padding-block: 0;
+  }
+  .glass .instrument label,
+  .glass .tuner button {
+    min-height: 32px;
+    height: 32px;
+  }
+  .glass h2 {
+    font-size: 20px;
+  }
+}
+.visiting .destination:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(#000d, transparent 16%, transparent 84%, #000b);
+}
+.glass .reader {
+  font-size: clamp(15px, min(1.24vw, 2.13dvh), 24px);
+}
+.exhibit {
+  background: #080808;
+  isolation: isolate;
+}
+.registration {
+  position: absolute;
+  width: min(114vw, 203dvh);
+  aspect-ratio: 1672/941;
+  right: -2vw;
+  top: 50%;
+  transform: translateY(-50%);
+  background-size: 100% 100%;
+  mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent);
+}
+.vehicle {
+  background-size: cover;
+  animation: lights-up 0.65s ease-out both;
+}
+@keyframes lights-up {
+  from {
+    filter: brightness(0.18);
+  }
+}
+.streamlines path[stroke-dasharray] {
+  animation: flow 1s linear infinite;
+  opacity: 0.68;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -574;
+  }
+}
+.exhibit:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #080808 2%,
+    #080808e6 24%,
+    #08080899 36%,
+    transparent 53%
+  );
+  pointer-events: none;
+  z-index: 1;
+  transition: background 0.3s;
+}
+.editorial {
+  left: var(--edge);
+  width: 32vw;
+  top: 16%;
+  bottom: 15%;
+  justify-content: center;
+  z-index: 2;
+}
+.editorial .reader {
+  padding-block: clamp(18px, 3dvh, 45px);
+  text-shadow: 0 2px 9px #000;
+}
+.editorial p {
+  margin-top: 1.05em;
+}
+.editorial .tech {
+  color: #ffcb90;
+  font-size: 0.93em;
+  line-height: 1.9;
+  word-spacing: 2px;
+}
+.expand {
+  align-self: flex-start;
+  padding-block: 10px;
+  margin-bottom: 1.2em;
+}
+.tunnel .registration {
+  width: min(93vw, 183dvh);
+  right: -1vw;
+  mask-image: linear-gradient(transparent, #000 11%, #000 83%, transparent);
+}
+.tunnel .air,
+.courses {
+  position: absolute;
+  border: 1px solid #ffffff52;
+  background: #0c0b0abb;
+  border-radius: 24px;
+  padding: 10px 18px;
+  min-height: 44px;
+  backdrop-filter: blur(10px);
+}
+.air {
+  right: calc(var(--edge) + 1vw);
+  top: 22%;
+}
+.reading .editorial {
+  width: 44vw;
+}
+.reading:before {
+  background: linear-gradient(
+    90deg,
+    #090909 6%,
+    #090909f5 39%,
+    #090909d6 48%,
+    transparent 74%
+  );
+}
+.reading h2 {
+  font-size: clamp(24px, 2.3vw, 48px);
+  margin-bottom: 0.8em;
+}
+.workshop .registration {
+  background-image: url(/collection/bench.webp);
+  width: min(99vw, 163dvh);
+  right: 0;
+}
+.workshop h2 {
+  text-transform: capitalize;
+  margin-bottom: 0.6em;
+}
+.parts {
+  display: flex;
+  gap: 0 1.2em;
+  flex-wrap: wrap;
+  line-height: 2.5;
+}
+.parts li {
+  border-bottom: 1px solid #ffffff40;
+}
+.inspection {
+  font-size: 13px;
+  font-weight: 750;
+  background: #12100ee3;
+  border: 1px solid #ffedd399;
+  box-shadow: 0 0 20px #0007;
+  backdrop-filter: blur(8px);
+}
+.inspection:before {
+  width: 118%;
+  height: 118%;
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+.inspection[aria-pressed="true"],
+.inspection:hover {
+  background: var(--amber);
+  color: #18130d;
+}
+.inspection[aria-pressed="true"]:before {
+  border-color: #ffcc98a8;
+}
+.inspection span {
+  bottom: auto;
+  left: 125%;
+  visibility: hidden;
+  color: white;
+}
+.inspection:hover span,
+.inspection:focus-visible span {
+  visibility: visible;
+}
+.inspection:nth-child(3) span,
+.inspection:nth-child(5) span {
+  left: auto;
+  right: 125%;
+}
+.lounge .registration {
+  background-image: url(/collection/lounge.webp);
+  width: min(106vw, 199dvh);
+}
+.lounge .editorial {
+  width: 35vw;
+}
+.lounge .author img {
+  width: clamp(52px, 5vw, 84px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.author {
+  gap: 1.4em;
+}
+.pages {
+  gap: 2em;
+  border-top: 1px solid #ffffff3a;
+}
+.pages button {
+  padding: 15px 0;
+}
+.book {
+  left: 53%;
+  top: 76%;
+}
+.desk {
+  left: 78%;
+  top: 62%;
+}
+.addresses {
+  margin-top: 1.8em;
+}
+.addresses a {
+  font-size: 1.08em;
+  border-top: 1px solid #ffffff42;
+  padding: 1em 0;
+}
+.gallery {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 13dvh;
+}
+.gallery .museum-label {
+  position: absolute;
+  top: 15%;
+  z-index: 1;
+  text-shadow: 0 2px 6px black;
+}
+.bays {
+  position: absolute;
+  top: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100vw, 151dvh);
+  height: min(84dvh, 56.28vw);
+  display: flex;
+  background: url(/collection/heritage.webp) center/100% 100%;
+  mask-image: linear-gradient(transparent, #000 18%, #000 76%, transparent),
+    linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-composite: intersect;
+}
+.bays button {
+  width: 50%;
+  height: 100%;
+  position: relative;
+  background: #08080891;
+  transition: background 0.5s;
+}
+.bays button[aria-pressed="true"],
+.bays button:hover {
+  background: transparent;
+}
+.bays button span {
+  position: absolute;
+  top: 28%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 7px 16px;
+  border: 1px solid #fff6;
+  background: #090807d9;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.bays button[aria-pressed="true"] span {
+  color: #17110a;
+  background: var(--amber);
+  border-color: var(--amber);
+}
+.bays button:focus-visible span {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+.plaque,
+.catalog,
+.gallery .courses {
+  position: relative;
+  animation: read-in 0.38s both;
+}
+.gallery h2 {
+  font-size: clamp(24px, 2.35vw, 50px);
+  margin-bottom: 0.32em;
+}
+.plaque {
+  font-size: clamp(14px, 1.1vw, 21px);
+  line-height: 1.58;
+  text-shadow: 0 2px 6px #000;
+}
+.plaque p + p {
+  color: #ffd39e;
+}
+.courses {
+  margin-top: 2dvh;
+}
+.bay-2 .bays {
+  opacity: 0.25;
+  filter: blur(5px);
+  pointer-events: none;
+}
+.catalog {
+  max-height: 56dvh;
+  width: min(850px, 88vw);
+  text-align: left;
+}
+.catalog h2 {
+  margin-bottom: 0.75em;
+}
+.catalog ul {
+  columns: 2;
+  column-gap: 4vw;
+}
+.catalog li {
+  padding: 0.58em 0;
+  border-top: 1px solid #ffffff36;
+  break-inside: avoid;
+}
+@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) {
+  .editorial,
+  .lounge .editorial {
+    width: 37vw;
+  }
+  .tunnel .registration {
+    right: -5vw;
+  }
+  .bays {
+    top: 11%;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .exhibit:before,
+  .reading:before {
+    display: none;
+  }
+  .registration,
+  .tunnel .registration,
+  .lounge .registration,
+  .workshop .registration {
+    width: min(139vw, 90dvh);
+    right: -2vw;
+    top: 25%;
+    mask-image: linear-gradient(transparent, #000 16%, #000 74%, transparent);
+  }
+  .tunnel .registration {
+    width: min(135vw, 86dvh);
+    top: 20%;
+  }
+  .tunnel .air {
+    top: 36%;
+    right: calc(var(--edge) + 2vw);
+    font-size: 12px;
+    min-height: 34px;
+    padding: 6px 12px;
+  }
+  .editorial,
+  .reading .editorial,
+  .lounge .editorial {
+    width: auto;
+    right: var(--edge);
+    top: 40%;
+    bottom: calc(var(--bottom) + 56px);
+    justify-content: flex-start;
+  }
+  .tunnel .editorial {
+    top: 35%;
+  }
+  .editorial .reader {
+    padding-block: 14px;
+    flex: 1;
+  }
+  .editorial h2 {
+    font-size: clamp(26px, 6vw, 42px);
+  }
+  .editorial p {
+    margin-top: 0.74em;
+  }
+  .expand {
+    margin-bottom: 4px;
+  }
+  .workshop .registration {
+    width: min(135vw, 69dvh);
+    top: 26%;
+  }
+  .workshop .editorial {
+    top: 44%;
+  }
+  .inspection {
+    height: 36px;
+    width: 36px;
+    font-size: 12px;
+  }
+  .inspection span {
+    display: none;
+  }
+  .parts {
+    line-height: 2.15;
+  }
+  .lounge .registration {
+    top: 20%;
+    width: min(140vw, 79dvh);
+  }
+  .lounge .editorial {
+    top: 42%;
+  }
+  .lounge .author img {
+    width: 44px;
+  }
+  .lounge .museum-label {
+    display: none;
+  }
+  .gallery {
+    padding: 0 var(--edge) 16dvh;
+  }
+  .bays {
+    width: 110vw;
+    height: min(47dvh, 72vw);
+    top: 18%;
+  }
+  .bays button span {
+    top: 22%;
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+  .gallery h2 {
+    font-size: clamp(22px, 5.6vw, 35px);
+  }
+  .plaque {
+    font-size: 15px;
+  }
+  .catalog ul {
+    columns: 1;
+  }
+}
+@media (max-height: 590px) and (orientation: landscape) {
+  .editorial,
+  .lounge .editorial {
+    top: 19%;
+    bottom: 18%;
+    width: 43vw;
+  }
+  .editorial .reader {
+    padding-block: 7px;
+    font-size: 14px;
+  }
+  .editorial h2 {
+    font-size: 23px;
+  }
+  .instrument label,
+  .tuner button,
+  .pages button,
+  .expand {
+    height: 33px;
+    min-height: 33px;
+    margin: 0;
+  }
+  .instrument {
+    padding: 0;
+  }
+  .pages button {
+    padding: 0;
+  }
+  .lounge .museum-label,
+  .gallery .museum-label {
+    display: none;
+  }
+  .registration .inspection {
+    width: 32px;
+    height: 32px;
+  }
+  .workshop .registration,
+  .lounge .registration {
+    width: 78vw;
+  }
+  .air {
+    top: 23%;
+    font-size: 12px;
+  }
+  .bays {
+    height: 76vh;
+    width: 114vh;
+    top: 2%;
+  }
+  .plaque {
+    font-size: 12px;
+  }
+  .gallery h2 {
+    font-size: 18px;
+  }
+  .gallery .courses {
+    min-height: 32px;
+    padding: 5px 12px;
+    font-size: 12px;
+  }
+  .gallery {
+    padding-bottom: 5dvh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .collection *,
+  .collection *:before,
+  .collection *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

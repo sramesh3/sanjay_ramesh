@@ -44,6 +44,15 @@ export function createSound() {
       hit(0, 0.13, 1700, 0.34, true);
       hit(0, 0.15, 182, 0.16);
     },
+    travel(door: boolean) {
+      hit(0, 0.34, 380, 0.58, true);
+      hit(0.04, 0.52, 86, 0.48);
+      hit(0.12, 1.1, door ? 650 : 145, 0.52, true, 0.38);
+      if (door) {
+        hit(0.78, 0.38, 99, 0.7);
+        hit(0.8, 0.24, 440, 0.42, true);
+      }
+    },
     engage() {
       for (const n of [0, 0.45, 1.09, 3.18]) {
         hit(n, 0.65, 92, 0.7);
