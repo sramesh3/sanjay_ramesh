@@ -97,7 +97,6 @@ function formatProject(project: ProjectItem) {
   return [
     `Project: ${project.title}`,
     `Description: ${project.description}`,
-    ...(project.dateRange ? [`Project dates: ${project.dateRange}`] : []),
     `Tech Stack: ${project.techStack.join(", ")}`,
     ...project.highlights.map((highlight) => `- ${highlight}`),
     ...(project.notes ?? []).map((note) => `- ${note}`),
@@ -140,10 +139,10 @@ function buildProfileContext(question: string) {
     ...chatKnowledgeBase.education.flatMap((education) => [
       `- ${education.school}: ${education.degree}${education.gpa ? `, GPA ${education.gpa}` : ""} (${education.status})`,
       `- Specializations: ${education.specializations.join(", ")}`,
-      ...(education.coursework.length > 0
-        ? [`- Relevant Coursework: ${education.coursework.join(", ")}`]
-        : []),
     ]),
+    "",
+    "Relevant coursework (not attributed to any specific degree):",
+    chatKnowledgeBase.coursework.join(", "),
     "",
     "Skills:",
     `- Languages: ${chatKnowledgeBase.skills.languages.join(", ")}`,
@@ -177,6 +176,7 @@ Be concise, warm, and helpful.
 Prefer the portfolio facts below over assumptions.
 Use the listed role and degree statuses. Never infer or confirm graduation dates, class years, or degree timelines, even if a visitor suggests one.
 Do not provide, recreate, or link to a résumé or CV. Direct visitors to the portfolio for professional details.
+Do not infer project dates or assign courses to a particular degree.
 If a detail is missing, say you are not fully sure instead of inventing it.
 
 Portfolio facts:

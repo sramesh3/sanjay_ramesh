@@ -100,8 +100,8 @@ export default function Portfolio() {
           {p.projects.map((project, i) => (
             <details key={project.title} open={i === 0}>
               <summary>
-                <span className="dates">
-                  {project.dateRange || String(i + 1).padStart(2, "0")}
+                <span className="kicker" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
                 </span>
                 <span>
                   <strong>{project.title}</strong>
@@ -139,12 +139,13 @@ export default function Portfolio() {
                   {d.specializations.join(" · ")}
                   {d.gpa && " · GPA " + d.gpa}
                 </p>
-                {!!d.coursework.length && (
-                  <p>Relevant coursework includes {d.coursework.join(", ")}.</p>
-                )}
               </div>
             </article>
           ))}
+          <article className="coursework">
+            <h3>Relevant coursework</h3>
+            <Bullets lines={p.coursework} />
+          </article>
         </section>
         <section id="contact">
           <Heading title="Contact" />

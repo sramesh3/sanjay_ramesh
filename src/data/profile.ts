@@ -8,7 +8,6 @@ export interface ExperienceItem {
 export interface ProjectItem {
   title: string;
   description: string;
-  dateRange?: string;
   imageSrc: string;
   techStack: string[];
   highlights: string[];
@@ -21,7 +20,6 @@ export interface EducationItem {
   gpa?: string;
   status: "Current" | "Completed";
   specializations: string[];
-  coursework: string[];
 }
 
 export interface SkillsData {
@@ -36,7 +34,7 @@ export interface SkillsData {
 export const profile = {
   name: "Sanjay Ramesh",
   headline:
-    "I study machine learning at Georgia Tech. I build search tools for iOS and software that helps people learn American Sign Language.",
+    "M.S. Computer Science student at Georgia Tech focused on machine learning, mobile apps, and applied AI.",
   about: [
     "I’m an M.S. Computer Science student at Georgia Tech specializing in machine learning. At Adobe, I built a system that recommends related files in Acrobat using on-device search.",
     "I’m the Graduate Head Teaching Assistant for Mobile and Ubiquitous Computing. I also work with Georgia Tech’s Contextual Computing Group on tools that help people learn American Sign Language (ASL).",
@@ -61,7 +59,6 @@ export const profile = {
       status: "Current",
       gpa: "4.0",
       specializations: ["Machine Learning"],
-      coursework: [],
     },
     {
       school: "Georgia Institute of Technology",
@@ -69,25 +66,25 @@ export const profile = {
       gpa: "4.0",
       status: "Completed",
       specializations: ["Intelligence", "Information/Internetworks"],
-      coursework: [
-        "Data Structures & Algorithms",
-        "Object Oriented Programming",
-        "Mobile and Ubiquitous Computing",
-        "Computer Networking",
-        "Design and Analysis of Algorithms",
-        "Perception & Robotics",
-        "Objects and Design",
-        "Database Management",
-        "Systems & Networks",
-        "Intro to AI",
-        "Machine Learning",
-        "Computer Vision",
-        "Deep Learning",
-        "Natural Language Processing",
-        "Knowledge-Based AI",
-      ],
     },
   ] satisfies EducationItem[],
+  coursework: [
+    "Data Structures & Algorithms",
+    "Object Oriented Programming",
+    "Mobile and Ubiquitous Computing",
+    "Computer Networking",
+    "Design and Analysis of Algorithms",
+    "Perception & Robotics",
+    "Objects and Design",
+    "Database Management",
+    "Systems & Networks",
+    "Intro to AI",
+    "Machine Learning",
+    "Computer Vision",
+    "Deep Learning",
+    "Natural Language Processing",
+    "Knowledge-Based AI",
+  ],
   experience: [
     {
       title:
@@ -157,7 +154,6 @@ export const profile = {
       title: "SemEval-2027 RETECO",
       description:
         "A retrieval system that uses earlier turns in a conversation to resolve ambiguous search queries.",
-      dateRange: "Aug 2026 – Dec 2026",
       imageSrc: "/images/python.jpeg",
       techStack: ["Python", "GPT", "Llama", "BM25", "RRF", "HyDE"],
       highlights: [
@@ -170,7 +166,6 @@ export const profile = {
       title: "Constellation",
       description:
         "A shared planning tool that draws on multiple people’s saved memories and shows the evidence behind its suggestions.",
-      dateRange: "Sep 2026",
       imageSrc: "/images/next.jpeg",
       techStack: [
         "Next.js",
@@ -191,7 +186,6 @@ export const profile = {
       title: "Deep Learning for Vertebra Segmentation",
       description:
         "A computer vision study comparing U-Net and SegFormer for identifying individual vertebrae in CT scans.",
-      dateRange: "Aug 2025 – Dec 2025",
       imageSrc: "/images/python.jpeg",
       techStack: [
         "PyTorch",
@@ -211,7 +205,6 @@ export const profile = {
       title: "SkillForge",
       description:
         "A web platform that connects students, mentors, and professionals, using AI-driven tagging to streamline skill discovery and matching.",
-      dateRange: "May 2025 – Aug 2025",
       imageSrc: "/images/azure.jpeg",
       techStack: [
         "Microsoft Azure",
@@ -252,7 +245,6 @@ export const profile = {
       title: "Sentiment Analysis of Amazon Reviews",
       description:
         "A scalable sentiment analysis model on the Amazon Review Polarity Dataset (34M+ reviews).",
-      dateRange: "Jan 2025 – May 2025",
       imageSrc: "/images/python.jpeg",
       techStack: [
         "Python",
@@ -389,6 +381,7 @@ export const chatKnowledgeBase = {
   interests: profile.interests,
   contact: profile.contact,
   education: profile.education,
+  coursework: profile.coursework,
   experience: profile.experience,
   projects: profile.projects,
   skills: profile.skills,
