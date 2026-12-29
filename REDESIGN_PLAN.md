@@ -12,8 +12,8 @@ An engineered threshold, then one low, wide hero shot under a suspended softbox.
 
 ## Roadmap and resumption
 
-1. Finish the threshold and shared showroom view. Test alignment of the frame, gears, panel shadows and transition end at landscape and portrait sizes.
-2. Connect the three camera angles and portfolio routes. Keep the assistant available. Validate keyboard use, reduced motion, session return and missing assets. Measure the build and opening.
+1. Completed the threshold and showroom. Check the review frames below before changing alignment.
+2. Completed guided angles, portfolio routes and first desktop and mobile validation.
 3. Later, pair projects with exhibits, add the workshop and studio, then archive and lounge. Require consistent camera references, material samples, vehicle provenance and mobile alternatives for each. Extend scene actions for exhibit navigation before adding rooms.
 4. Future refinement should cover measured device quality tiers, better reflections and additional real geometry if suitable licensed assets become available. Prioritize actual device testing.
 
@@ -28,4 +28,20 @@ Use npm ci, npm run dev and localhost:3000. Check npm run lint, npx tsc --noEmit
 ## Classic portfolio • implemented
 
 - /portfolio is server-rendered from the same profile. All five roles, nine expandable project entries, both degrees and all skill groups are available. Direct PDF in public and generator in scripts/resume.py. Review the résumé before publishing. The chat UI retains the original request format, history and endpoint.
-- Next step is to retire unused legacy visual modules that fail lint, then run the production build and browser tests. No backend migration is needed.
+- Retired unused legacy visual modules and restored lint during production builds. The original modules remain on main. No backend migration is needed.
+
+## Review checkpoint
+
+Start with [entrance](docs/review/entrance.jpg), [release](docs/review/bolts.jpg), [reveal](docs/review/reveal.jpg), [threshold](docs/review/threshold.jpg), [arrival](docs/review/showroom.jpg), [wheel](docs/review/wheel.jpg) and [rear](docs/review/rear.jpg). Compare [mobile entrance](docs/review/mobile-entrance.jpg), [mobile showroom](docs/review/mobile-showroom.jpg), [high beams](docs/review/mobile-lights.jpg) and [classic portfolio](docs/review/portfolio.jpg). The screenshots are outside public and add no page weight.
+
+- Production build, standalone TypeScript and Next lint passed on Node 22.22.2. Both page routes were prerendered. The API remains dynamic. The app uses the existing Next.js 15.3.8 lockfile version. Added Manrope Variable and declared Sharp as a development dependency for the image converter. No paid calls or deployment.
+- Next reported 110 kB first-load JS per route. A fresh 1280 × 800 local Chromium visit to / transferred 755,097 bytes of subresources including both initial desktop images, the font and about 138 kB of deferred renderer chunks. This excludes the HTML document. The two detailed views load on demand. The frame buffer caps at 2.6 million pixels and resolution drops after four slow intervals. Idle entrance draws on resize. The animation stops and WebGL resources are disposed after arrival.
+- Chromium at 1440 × 900, 1366 × 768 and 390 × 844 measured about 4.54–4.55 s from first room style update to cleanup. A parallel requestAnimationFrame counter observed 282–283 callbacks in 4.7 s. These are local headless scheduling measurements, not physical GPU frame rates or network benchmarks.
+- Manually inspected captured frames. Checked keyboard angle changes, history, reload, skip, sound control, high beams, reduced motion, missing entrance asset and unavailable WebGL. Tested classic anchors, legacy /#education redirection, expandable projects, the PDF response and rendered page, and hrefs for email, GitHub and LinkedIn. External profiles were not tested for availability. No per-project destinations are present in the profile.
+- Chat UI submission and response used a local stub. An empty request to the real endpoint returned 400. A mocked model tested history, profile grounding, a 503 retry and response parsing in the original route. Live Gemini quota, availability and answer quality are unverified.
+
+## Next work
+
+1. Review the derived PDF and automotive branding before release. Check on real iOS Safari, Android Chrome, slower GPUs and a wide monitor. Listen on physical speakers. Test the deployed chatbot with an authorized model key and budget. Check the hosting provider's supported Next.js releases before deployment.
+2. Refine contact shadows between real-time hardware and the baked jambs. Thin gear highlights can shimmer. The floor spill approximates reflections and the interior reveals a change in floor texture at the sill. High beams use an aligned light overlay. The hall has three curated views and fixed reflections, without a continuous 3D orbit or accurate simulation of optics. Responsive framing varies and panoramic or square displays can crop details.
+3. Follow roadmap items 3 and 4. Start with a single project exhibit using the existing profile and confirm real project URLs before adding external actions. For free inspection, source a redistribution-cleared, optimized car with separate glass, wheels, brakes, body and lamp meshes, then calibrate against the hall reference and retain the current imagery for lightweight devices.
