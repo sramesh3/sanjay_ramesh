@@ -6,7 +6,7 @@ Next.js App Router, TypeScript, Three.js, Web Audio and responsive WebP imagery.
 
 Use Node 22 and npm ci. Set GEMINI_API_KEY in .env.local for the server-side portfolio assistant, then run npm run dev. Open http://localhost:3000/#vault to see the intro even after entering. Try /#showroom, /#wheel, /#rear and /portfolio#projects. Camera controls support left and right arrows. Escape skips the sequence.
 
-The assistant uses src/app/api/ask/route.ts and src/data/profile.ts. Keep the key server-side. After updating profile data, review the résumé in public and regenerate it with python3 scripts/resume.py if appropriate.
+The assistant uses src/app/api/ask/route.ts and src/data/profile.ts. Keep the key server-side. Keep education dates and personal documents out of public assets, profile data, and assistant answers.
 
 ## Production
 

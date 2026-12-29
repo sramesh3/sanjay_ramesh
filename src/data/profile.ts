@@ -19,7 +19,7 @@ export interface EducationItem {
   school: string;
   degree: string;
   gpa?: string;
-  completion?: string;
+  status: "Current" | "Completed";
   specializations: string[];
   coursework: string[];
 }
@@ -36,10 +36,10 @@ export interface SkillsData {
 export const profile = {
   name: "Sanjay Ramesh",
   headline:
-    "M.S. Computer Science student at Georgia Tech focused on machine learning, mobile apps, and applied AI.",
+    "I study machine learning at Georgia Tech. I build search tools for iOS and software that helps people learn American Sign Language.",
   about: [
-    "I’m an M.S. Computer Science student at Georgia Tech specializing in Machine Learning. I enjoy turning ideas into real experiences, from polished mobile apps and web interfaces to applied AI systems.",
-    "I enjoy tackling tricky problems, writing clean and efficient code, and learning new technologies quickly.",
+    "I’m an M.S. Computer Science student at Georgia Tech specializing in machine learning. At Adobe, I built a system that recommends related files in Acrobat using on-device search.",
+    "I’m the Graduate Head Teaching Assistant for Mobile and Ubiquitous Computing. I also work with Georgia Tech’s Contextual Computing Group on tools that help people learn American Sign Language (ASL).",
     "Outside of coding, I like playing sports and watching movies.",
   ],
   interests: [
@@ -58,6 +58,8 @@ export const profile = {
     {
       school: "Georgia Institute of Technology",
       degree: "M.S. in Computer Science",
+      status: "Current",
+      gpa: "4.0",
       specializations: ["Machine Learning"],
       coursework: [],
     },
@@ -65,7 +67,7 @@ export const profile = {
       school: "Georgia Institute of Technology",
       degree: "B.S. in Computer Science",
       gpa: "4.0",
-      completion: "May 2026",
+      status: "Completed",
       specializations: ["Intelligence", "Information/Internetworks"],
       coursework: [
         "Data Structures & Algorithms",
@@ -88,50 +90,61 @@ export const profile = {
   ] satisfies EducationItem[],
   experience: [
     {
-      title: "Graduate Teaching Assistant - CS 7470: Mobile and Ubiquitous Computing",
+      title:
+        "Graduate Head Teaching Assistant · CS 7470 Mobile and Ubiquitous Computing",
       company: "Georgia Institute of Technology",
-      dateRange: "Aug 2026 - Present",
+      dateRange: "Aug 2026 – Present",
       bullets: [
-        "Support 350+ students by grading assignments and projects, holding office hours, and helping students work through conceptual and technical challenges.",
-        "Collaborate with the instructional team to develop course questions, assignments, and supporting materials for Mobile and Ubiquitous Computing.",
-        "Mentor student project teams throughout the semester, advising on project scope, technical implementation, and iterative development.",
+        "Support 350 students through office hours, grading, and feedback on assignments and projects.",
+        "Work with the teaching team to develop course questions, assignments, and instructional materials.",
+        "Mentor project teams as they define their scope, implement ideas, and refine their work throughout the semester.",
       ],
     },
     {
-      title: "Software Engineer Intern",
+      title: "Student Researcher & Developer",
+      company: "Contextual Computing Group, Georgia Institute of Technology",
+      dateRange: "Aug 2026 – Present",
+      bullets: [
+        "Built the first version of PopSign Generative Storybooks with Python, AWS Lambda, and Gemini. It creates personalized stories from more than 2,000 ASL signs and supports research aimed at ACM IUI.",
+        "Cut story generation latency by 78% by comparing models, refining prompts, and adjusting the context supplied to each model.",
+        "Developing an embedding-based system that uses a word’s meaning in context to retrieve the appropriate ASL video.",
+      ],
+    },
+    {
+      title: "Software Engineer Intern · Acrobat iOS",
       company: "Adobe",
-      dateRange: "May 2026 - Aug 2026",
+      dateRange: "Summer 2026",
       bullets: [
-        "Designed and built an end-to-end semantic file recommendation system for PDF Spaces on Adobe Acrobat iOS, embedding user documents and ranking candidates via cosine similarity to surface contextually relevant files.",
-        "Engineered an efficient vector retrieval pipeline using IVF clustering to reduce the search space for high-dimensional embeddings, enabling scalable on-device similarity search.",
-        "Prototyped and benchmarked retrieval approaches spanning MiniLM, TF-IDF, Apple's on-device embedding models, and Apple Intelligence APIs to evaluate relevance, latency, and integration tradeoffs.",
-        "Developed a file-similarity approach that drew interest from a Principal Scientist for use in an Acrobat voice-agent initiative.",
+        "Built an on-device recommendation system in Swift for Acrobat PDF Spaces. It ranks related files by cosine similarity and caches document embeddings in SQLite to avoid repeat inference.",
+        "Used an inverted file index (IVF) to reduce candidate search complexity from O(N) to O(√N).",
+        "Compared Apple embeddings, the SpotlightSearchTool API, MiniLM, and TF-IDF for relevance, latency, and integration effort. Applied INT8 quantization to reduce MiniLM’s memory use with Core ML.",
+        "Built an internal iOS tool for the quality engineering team to test Acrobat’s rendition system and AI Assistant pipeline.",
       ],
     },
     {
-      title: "Test Automation Engineer & Product Owner Intern",
+      title: "Test Automation Engineer Intern",
       company: "Cox Enterprises",
-      dateRange: "May 2025 - Dec 2025",
+      dateRange: "May 2025 – Dec 2025",
       bullets: [
-        "Built Tricentis TOSCA automation scripts for Workday benefit changes, reducing regression testing time by about 30% and expanding coverage for mission-critical features.",
-        "Migrated 50+ Workday benefits integrations to Confluence for 20+ external vendors, collaborating in an Agile/Scrum environment to deliver enterprise solutions and boost team velocity by about 20%.",
+        "Built automated regression tests in Tricentis Tosca for Workday benefits workflows, reducing testing time by 30%.",
+        "Migrated documentation for more than 50 Workday benefits integrations to Confluence for over 20 external vendors.",
+        "Co-developed SkillForge, a mentor matching platform built with React, Azure Functions, and Cosmos DB. Integrated BART-large-MNLI for zero-shot skill classification and automated deployments with GitHub Actions, cutting deployment time by 50%.",
       ],
     },
     {
-      title: "iOS Developer - Project Lead",
-      company: "Brain Trauma Assessment Protocol - AAC Team, Georgia Tech VIP",
-      dateRange: "Aug 2024 - Dec 2025",
+      title: "iOS Developer & Project Lead",
+      company: "Brain Trauma Assessment Protocol, Georgia Tech VIP",
+      dateRange: "Aug 2024 – Dec 2025",
       bullets: [
-        "Led development of an AAC iOS Swift app, mentoring a team of developers across varying experience levels.",
-        "Collaborated with faculty researchers at Georgia State's CRADL to align system design with clinical requirements.",
-        "Oversaw project timelines and deliverables for a cross-disciplinary team of developers and clinical researchers.",
-        "Maintained a research log documenting code patterns and clinical trial requirements for iterative development.",
+        "Led a 10-person team building a SwiftUI augmentative and alternative communication (AAC) app for adults with aphasia. Used Core Data to store information on the device.",
+        "Improved seven communication tools with researchers at Georgia State’s CRADL to meet clinical requirements.",
+        "Managed project timelines and documented implementation decisions and clinical trial requirements.",
       ],
     },
     {
       title: "Software Engineer Intern",
       company: "VDart",
-      dateRange: "Jun 2024 - Aug 2024",
+      dateRange: "Jun 2024 – Aug 2024",
       bullets: [
         "Built a responsive landing page using React, Tailwind CSS, and Aceternity UI to showcase SaaS recruitment tools.",
         "Integrated Redux Toolkit for global state and Axios for API calls, improving data flow and UI performance.",
@@ -141,49 +154,64 @@ export const profile = {
   ] satisfies ExperienceItem[],
   projects: [
     {
-      title: "PopSign Generative Storybooks",
+      title: "SemEval-2027 RETECO",
       description:
-        "A full-stack LLM system for real-time personalized, ASL-aware story generation.",
-      dateRange: "Jan 2026 - Present",
-      imageSrc: "/images/Gemini.jpeg",
-      techStack: [
-        "Python",
-        "AWS Lambda",
-        "React",
-        "Google Gemini API",
-        "Amazon S3",
-        "DynamoDB",
-      ],
+        "A retrieval system that uses earlier turns in a conversation to resolve ambiguous search queries.",
+      dateRange: "Aug 2026 – Dec 2026",
+      imageSrc: "/images/python.jpeg",
+      techStack: ["Python", "GPT", "Llama", "BM25", "RRF", "HyDE"],
       highlights: [
-        "Implemented a full-stack LLM system with profile-conditioned prompting for real-time personalized story generation.",
-        "Built persistent user vectors and constrained generation over a 500+ word ASL vocabulary, reducing latency by 78%.",
-        "Achieved a 92 average SUS score in user studies and optimized models for research targeted for submission to ACM IUI.",
+        "Used GPT and Llama to rewrite and expand queries. Generated hypothetical documents with HyDE to provide additional search context.",
+        "Retrieved documents with BM25 and combined ranked results using reciprocal rank fusion (RRF).",
+        "Tested the contribution of each component by removing it in turn. The pipeline scored 0.4787 nDCG@10, a 9.3% improvement over the baseline.",
       ],
     },
     {
-      title: "Vertebra Segmentation using Deep Learning",
+      title: "Constellation",
       description:
-        "A deep learning research project for vertebra segmentation across large-scale CT imaging data.",
-      dateRange: "Aug 2025 - Dec 2025",
+        "A shared planning tool that draws on multiple people’s saved memories and shows the evidence behind its suggestions.",
+      dateRange: "Sep 2026",
+      imageSrc: "/images/next.jpeg",
+      techStack: [
+        "Next.js",
+        "TypeScript",
+        "Meta Muse Spark",
+        "Backboard.io",
+        "SQLite",
+        "Chrome APIs",
+        "React Flow",
+      ],
+      highlights: [
+        "Built a multi-user retrieval-augmented generation (RAG) system with Backboard.io and Muse Spark to generate plans from shared memories.",
+        "Added three levels of privacy controls and used React Flow to visualize connections between memories.",
+        "Built a Manifest V3 Chrome extension with a Shadow DOM interface that links Instagram posts to persistent user memories.",
+      ],
+    },
+    {
+      title: "Deep Learning for Vertebra Segmentation",
+      description:
+        "A computer vision study comparing U-Net and SegFormer for identifying individual vertebrae in CT scans.",
+      dateRange: "Aug 2025 – Dec 2025",
       imageSrc: "/images/python.jpeg",
       techStack: [
         "PyTorch",
-        "Medical Imaging",
-        "Transformer Models",
-        "CNNs",
+        "Computer Vision",
+        "U-Net",
+        "SegFormer",
+        "SLURM",
         "HPC",
       ],
       highlights: [
-        "Developed CNN and Transformer models for vertebra segmentation on CTSpine1K, covering 1,000+ scans and 24,000+ vertebrae.",
-        "Built a PyTorch 3D-to-2D training pipeline and ran large-scale experiments on a GPU cluster.",
-        "Applied self-supervised pretraining on UC San Diego CT data and evaluated performance via Generalized Dice Score.",
+        "Trained models for 26-class segmentation on CTSpine1K using 1,005 scans and more than 11,100 vertebrae.",
+        "Optimized the 3D-to-2D training pipeline on a SLURM cluster. Training time fell from over 10 hours to 2–3 hours and RAM use dropped from 1 TB to 400 GB.",
+        "Tested the effects of class balance, ImageNet pretraining, and UC San Diego radiograph inpainting. U-Net reached a Generalized Dice Score of 0.819.",
       ],
     },
     {
       title: "SkillForge",
       description:
         "A web platform that connects students, mentors, and professionals, using AI-driven tagging to streamline skill discovery and matching.",
-      dateRange: "May 2025 - Aug 2025",
+      dateRange: "May 2025 – Aug 2025",
       imageSrc: "/images/azure.jpeg",
       techStack: [
         "Microsoft Azure",
@@ -201,9 +229,10 @@ export const profile = {
     {
       title: "Personal Portfolio Website",
       description:
-        "An innovative personal portfolio website built on Next.js, featuring an AI chatbot for interactive user engagement.",
+        "An interactive automotive showroom and a lightweight portfolio that share one profile and a Gemini-powered assistant.",
       imageSrc: "/images/next.jpeg",
       techStack: [
+        "Three.js",
         "Next.js",
         "React",
         "Tailwind CSS",
@@ -213,7 +242,7 @@ export const profile = {
       highlights: [
         "Developed a dynamic and responsive personal portfolio website using Next.js and React, showcasing projects and skills effectively.",
         "Integrated an AI chatbot powered by Google Gemini API to enhance user engagement.",
-        "Implemented modern UI/UX design principles with Tailwind CSS for a visually appealing and seamless user experience.",
+        "Animated a mechanical entrance in Three.js and provided a direct, reduced-motion path to the portfolio.",
       ],
       notes: [
         "Documented the development process and features on GitHub, ensuring transparency and ease of future updates.",
@@ -223,7 +252,7 @@ export const profile = {
       title: "Sentiment Analysis of Amazon Reviews",
       description:
         "A scalable sentiment analysis model on the Amazon Review Polarity Dataset (34M+ reviews).",
-      dateRange: "Jan 2025 - May 2025",
+      dateRange: "Jan 2025 – May 2025",
       imageSrc: "/images/python.jpeg",
       techStack: [
         "Python",
@@ -304,6 +333,7 @@ export const profile = {
       "JavaScript",
       "TypeScript",
       "Swift",
+      "Objective-C",
       "SQL",
       "HTML",
       "CSS",
@@ -314,6 +344,9 @@ export const profile = {
       "Redux",
       "Redux Toolkit",
       "SwiftUI",
+      "Core ML",
+      "NaturalLanguage",
+      "PyTorch",
       "Next.js",
       "Flask",
       "Tailwind CSS",
@@ -323,6 +356,12 @@ export const profile = {
       "AWS",
       "Azure",
       "Git",
+      "GitHub Actions",
+      "Hugging Face",
+      "SQLite",
+      "Cosmos DB",
+      "SLURM",
+      "REST APIs",
       "Firebase",
       "Figma",
       "VS Code",

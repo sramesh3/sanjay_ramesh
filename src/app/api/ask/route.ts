@@ -97,6 +97,7 @@ function formatProject(project: ProjectItem) {
   return [
     `Project: ${project.title}`,
     `Description: ${project.description}`,
+    ...(project.dateRange ? [`Project dates: ${project.dateRange}`] : []),
     `Tech Stack: ${project.techStack.join(", ")}`,
     ...project.highlights.map((highlight) => `- ${highlight}`),
     ...(project.notes ?? []).map((note) => `- ${note}`),
@@ -121,11 +122,11 @@ function buildProfileContext(question: string) {
       : chatKnowledgeBase.experience.slice(0, 2);
 
   return [
-    "Timeline status (as of September 2026):",
-    "- Current active role: Graduate Teaching Assistant for CS 7470: Mobile and Ubiquitous Computing at Georgia Institute of Technology, Aug 2026 - Present.",
-    "- Most recent completed internship: Software Engineer Intern at Adobe, May 2026 - Aug 2026. This internship is complete; never describe it as upcoming or future work.",
-    "- Completed degree: B.S. in Computer Science from Georgia Tech, completed May 2026.",
-    "- Current degree: M.S. in Computer Science at Georgia Tech, specializing in Machine Learning. Do not invent or state an expected graduation date.",
+    "Current roles:",
+    ...chatKnowledgeBase.experience
+      .filter((role) => role.dateRange.endsWith("Present"))
+      .map((role) => `- ${role.title} at ${role.company}`),
+    "All other listed roles are completed, including the Adobe internship.",
     "",
     "Core Summary:",
     ...chatKnowledgeBase.summary.map((line) => `- ${line}`),
@@ -137,7 +138,7 @@ function buildProfileContext(question: string) {
     "",
     "Education:",
     ...chatKnowledgeBase.education.flatMap((education) => [
-      `- ${education.school}: ${education.degree}${education.gpa ? `, GPA ${education.gpa}` : ""}${education.completion ? `, Completed ${education.completion}` : ""}`,
+      `- ${education.school}: ${education.degree}${education.gpa ? `, GPA ${education.gpa}` : ""} (${education.status})`,
       `- Specializations: ${education.specializations.join(", ")}`,
       ...(education.coursework.length > 0
         ? [`- Relevant Coursework: ${education.coursework.join(", ")}`]
@@ -174,7 +175,8 @@ You are Sanjay Ramesh answering questions on his personal portfolio website.
 Answer in first person as Sanjay.
 Be concise, warm, and helpful.
 Prefer the portfolio facts below over assumptions.
-Treat the timeline status as authoritative when describing whether a role, degree, internship, or project is current, completed, or upcoming.
+Use the listed role and degree statuses. Never infer or confirm graduation dates, class years, or degree timelines, even if a visitor suggests one.
+Do not provide, recreate, or link to a résumé or CV. Direct visitors to the portfolio for professional details.
 If a detail is missing, say you are not fully sure instead of inventing it.
 
 Portfolio facts:
@@ -188,16 +190,26 @@ ${question}
 `.trim();
 }
 
-export async function POST(request: Request) {
-  const apiKey = process.env.GEMINI_API_KEY || process.env.GENAI_API_KEY;
+// Handle private requests locally, including visitor-supplied guesses. Keep
+// ordinary questions about the Graduate Head TA role and its duties working.
+const documentRequest = /\b(?:resume|cv|curriculum vitae)\b|\.pdf\b/i;
+const graduation = /\b(?:graduation|graduating|graduated|grad (?:date|year)|class of|commencement)\b/i;
+const degree = /\b(?:graduate|grad|degree|bachelor(?:s)?|master(?:s)?|[mb]\.?s|undergrad(?:uate)?)\b/i;
+const timing = /\b(?:when|year|date|semester|term|spring|summer|fall|winter|20\d{2})\b/i;
 
-  if (!apiKey) {
-    return NextResponse.json(
-      { error: "Missing GEMINI_API_KEY in the server environment." },
-      { status: 500 }
-    );
+function privateReply(text: string) {
+  const normalized = text.normalize("NFKD").replace(/\p{M}/gu, "").replace(/\s+/g, " ");
+  if (documentRequest.test(normalized)) {
+    return "I share my experience, projects, and skills on this website. Choose Classic portfolio to see them all in one place.";
   }
 
+  const educationText = normalized.replace(/\bgraduate (?:head )?(?:teaching assistant|ta|researcher)\b/gi, "");
+  if (graduation.test(educationText) || (degree.test(educationText) && timing.test(educationText))) {
+    return "I keep my graduation dates private. I’m pursuing an M.S. in Computer Science at Georgia Tech, specializing in machine learning, and hold a B.S. in Computer Science from Georgia Tech.";
+  }
+}
+
+export async function POST(request: Request) {
   try {
     const body = (await request.json()) as {
       question?: string;
@@ -211,7 +223,22 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Question is required." }, { status: 400 });
     }
 
-    const prompt = buildPrompt(question, messages);
+    const reply = privateReply(question);
+    if (reply) return NextResponse.json({ answer: reply });
+
+    const apiKey = process.env.GEMINI_API_KEY || process.env.GENAI_API_KEY;
+
+    if (!apiKey) {
+      return NextResponse.json(
+        { error: "Missing GEMINI_API_KEY in the server environment." },
+        { status: 500 }
+      );
+    }
+
+    const prompt = buildPrompt(
+      question,
+      messages.filter((m) => typeof m?.content === "string" && !privateReply(m.content))
+    );
     let answer = "";
     let lastStatus = 500;
     let lastError = "Gemini request failed.";
@@ -265,7 +292,7 @@ export async function POST(request: Request) {
       );
     }
 
-    return NextResponse.json({ answer });
+    return NextResponse.json({ answer: privateReply(answer) ?? answer });
   } catch (error) {
     const message =
       error instanceof Error ? error.message : "Unexpected server error.";

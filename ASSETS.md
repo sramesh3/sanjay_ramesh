@@ -15,4 +15,4 @@ Use npm run plates -- NAME source.png with the basename from this table. Sharp e
 
 Manrope Variable is self-hosted via @fontsource-variable/manrope, SIL OFL 1.1. Lucide icons use ISC and MIT. Three.js uses MIT. See public/collection/notices.txt for required notices copied from the installed packages. Existing public/images files are supplied by the site owner, unchanged, with no additional redistribution rights assumed.
 
-Original project code supplies the SR and name outlines (Brand.tsx, public/sr.svg), gear and lighting geometry (mechanism.ts and vault.ts) and Web Audio effects (sound.ts). No third-party audio. public/Sanjay-Ramesh.pdf is a generated selection of src/data/profile.ts. Replace with an approved PDF at the same path or regenerate via python3 scripts/resume.py with ReportLab and Node 22.6+. No original résumé file was available.
+Original project code supplies the SR and name outlines (Brand.tsx, public/sr.svg), gear and lighting geometry (mechanism.ts and vault.ts) and Web Audio effects (sound.ts). No third-party audio.

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Download, Plus } from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
 import { Mark } from "@/components/collection/Brand";
 import { profile as p } from "@/data/profile";
 import "./portfolio.css";
@@ -62,9 +62,6 @@ export default function Portfolio() {
             </a>
           ))}
         </nav>
-        <a href="/Sanjay-Ramesh.pdf" download>
-          Résumé <Download size={16} />
-        </a>
       </header>
       <main>
         <section id="about">
@@ -104,7 +101,7 @@ export default function Portfolio() {
             <details key={project.title} open={i === 0}>
               <summary>
                 <span className="dates">
-                  {project.dateRange || "0" + (i + 1)}
+                  {project.dateRange || String(i + 1).padStart(2, "0")}
                 </span>
                 <span>
                   <strong>{project.title}</strong>
@@ -134,9 +131,7 @@ export default function Portfolio() {
           <Heading title="Education" />
           {p.education.map((d) => (
             <article key={d.degree}>
-              <div className="dates">
-                {d.completion ? "Completed " + d.completion : "Current"}
-              </div>
+              <div className="dates">{d.status}</div>
               <div>
                 <h3>{d.degree}</h3>
                 <p className="role">{d.school}</p>
@@ -158,9 +153,6 @@ export default function Portfolio() {
             products, and research.
           </p>
           <Contacts />
-          <a className="primary" href="/Sanjay-Ramesh.pdf" download>
-            Download résumé <Download size={17} />
-          </a>
         </section>
         <a className="return" href="#about">
           Back to top ↑

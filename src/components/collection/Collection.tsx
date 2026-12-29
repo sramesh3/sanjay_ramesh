@@ -187,19 +187,9 @@ export default function Collection({ headline }: { headline: string }) {
             ))}
           </nav>
         )}
-        <div className="actions">
-          <a
-            className="resume"
-            href="/Sanjay-Ramesh.pdf"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Résumé <ArrowUpRight size={16} />
-          </a>
-          <Link className="classic-link" href="/portfolio" prefetch={false}>
-            Classic portfolio <ArrowUpRight size={17} />
-          </Link>
-        </div>
+        <Link className="classic-link" href="/portfolio" prefetch={false}>
+          Classic portfolio <ArrowUpRight size={17} />
+        </Link>
       </header>
       {!inside && (
         <div className="identity" inert={opening}>

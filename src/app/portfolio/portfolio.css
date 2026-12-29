@@ -34,7 +34,6 @@
 .links {
   gap: 2.2vw;
 }
-.portfolio header > a:last-child,
 .portfolio h2 span,
 .kicker,
 .dates,
@@ -170,9 +169,6 @@
 #contact {
   border-top: 1px solid #ffffff30;
   padding-bottom: 160px;
-}
-#contact .primary {
-  margin-top: 28px;
 }
 @media (max-width: 970px) {
   .portfolio header {

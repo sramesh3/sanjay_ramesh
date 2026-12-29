@@ -3,7 +3,8 @@ sramesh319@gatech.edu | linkedin.com/in/sanjayramesh1 | github.com/sramesh3
 
 Education
 Georgia Institute of Technology, Atlanta, GA
-Bachelor of Science in Computer Science, GPA: 4.0, Anticipated Graduation: May 2027
+M.S. in Computer Science, Machine Learning, GPA: 4.0 (current)
+B.S. in Computer Science, GPA: 4.0 (completed)
 
 Relevant Coursework: Data Structures and Algorithms; Object-Oriented Programming; Objects & Design; Perception & Robotics; Database Management; Systems & Networks; Intro to AI; Machine Learning
 

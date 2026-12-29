@@ -142,7 +142,6 @@ button:hover {
   background: linear-gradient(#000a, transparent 16%, transparent 80%, #0009);
 }
 .topline,
-.actions,
 .topline nav,
 .tools,
 .angles,
@@ -164,7 +163,6 @@ button:hover {
   min-height: 42px;
   text-shadow: 0 2px 10px black;
 }
-.actions,
 .topline nav {
   gap: 2.1vw;
 }
@@ -179,18 +177,6 @@ button:hover {
 }
 .topline nav a {
   text-transform: capitalize;
-}
-.resume {
-  color: #e4e0db;
-}
-.actions:has(.resume)::before {
-  content: "";
-  height: 18px;
-  border-left: 1px solid #fff5;
-  order: 1;
-}
-.classic-link {
-  order: 2;
 }
 .topline svg,
 .tools svg,
@@ -457,9 +443,7 @@ button:hover {
   color: var(--amber);
 }
 @media (max-width: 1150px) {
-  .tools .beams span,
-  .inside .resume,
-  .inside .actions::before {
+  .tools .beams span {
     display: none;
   }
   .caption {
@@ -599,10 +583,7 @@ button:hover {
   .skip {
     font-size: 12px;
   }
-  .actions {
-    gap: 12px;
-  }
-  .actions a {
+  .topline .classic-link {
     gap: 4px;
   }
   .tools span {
