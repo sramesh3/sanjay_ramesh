@@ -77,7 +77,7 @@ export default function Collection({ headline }: { headline: string }) {
   const [missing, setMissing] = useState(false);
   const [sound, setSound] = useState(false);
   const audio = useRef<ReturnType<typeof createSound> | null>(null);
-  const intro = useRef<HTMLDivElement>(null);
+  const tour = useRef<HTMLDivElement>(null);
   const index = views.findIndex((v) => v.key === scene);
   const view = views[index];
   const opening = scene === "opening";
@@ -147,7 +147,8 @@ export default function Collection({ headline }: { headline: string }) {
     };
   }, []);
   useEffect(() => {
-    if (!trip) intro.current?.focus({ preventScroll: true });
+    if (!trip && (isRoom(scene) || views.some((v) => v.key === scene)))
+      tour.current?.focus({ preventScroll: true });
   }, [scene, trip]);
   useEffect(() => {
     function keydown(e: KeyboardEvent) {
@@ -212,6 +213,10 @@ export default function Collection({ headline }: { headline: string }) {
       className={`collection ${room ? "inside visiting" : inside ? "inside" : opening ? "opening" : "closed"}`}
     >
       <div
+        ref={tour}
+        tabIndex={-1}
+        role="region"
+        aria-label={room ? rooms[scene] : (view?.label ?? "Vault")}
         className={trip && place !== trip.to ? "tour departure" : "tour"}
         inert={!!trip}
       >
@@ -266,17 +271,20 @@ export default function Collection({ headline }: { headline: string }) {
           </div>
         )}
         {room && (
-          <div
-            ref={intro}
-            className="destination"
-            tabIndex={-1}
-            aria-label={rooms[scene]}
-            role="region"
-          >
+          <div className="destination">
             <Exhibit room={scene} index={item} go={navigate} />
           </div>
         )}
-        <header className={"topline" + (menu ? " expanded" : "")}>
+        <header
+          className={"topline" + (menu ? " expanded" : "")}
+          onBlur={(event) => {
+            if (
+              event.relatedTarget &&
+              !event.currentTarget.contains(event.relatedTarget)
+            )
+              setMenu(false);
+          }}
+        >
           {room ? (
             <button className="home-link" onClick={() => navigate("showroom")}>
               <ArrowLeft size={18} /> Showroom
@@ -351,7 +359,7 @@ export default function Collection({ headline }: { headline: string }) {
         )}
         {inside && (
           <>
-            <div className="caption" key={scene} tabIndex={-1} ref={intro}>
+            <div className="caption" key={scene}>
               <div className="eyebrow">
                 {index === 0 ? "Software engineering & applied AI" : view.label}
               </div>

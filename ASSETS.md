@@ -1,6 +1,6 @@
 # Collection assets
 
-All six plates are original OpenAI image generation outputs created in this session. No purchased assets, third-party photos, music or downloaded car models. Use is subject to the account's applicable OpenAI terms. No separate stock attribution was supplied. The visible automotive emblems and car designs belong to their respective owners. The imagery illustrates an independent portfolio and implies no sponsorship. Review marks before commercial reuse.
+The six Phase 1 plates are original OpenAI image generation outputs created in this session. No purchased assets, third-party photos, music or downloaded car models. Use is subject to the account's applicable OpenAI terms. No separate stock attribution was supplied. The visible automotive emblems and car designs belong to their respective owners. The imagery illustrates an independent portfolio and implies no sponsorship. Review marks before commercial reuse.
 
 | Location under public/collection | Purpose | Source generation ID |
 |---|---|---|

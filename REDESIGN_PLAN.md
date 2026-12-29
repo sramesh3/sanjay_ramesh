@@ -27,7 +27,7 @@ An engineered threshold, then one low, wide hero shot under a suspended softbox.
 - Hybrid projection. Retain baked lighting and car detail in original WebP plates. Use the existing Three.js installation for the entrance, including real moving solids, locking hardware and perspective travel. No need to ship a vehicle mesh to the classic route. See ASSETS.md.
 - Use physically aligned highlights, good black levels with shadow detail and small pools of bloom only at practical sources. Mechanism edges should catch a hard key. Keep all typography in HTML or vector outlines.
 
-## Roadmap and resumption
+## Original Phase 1 roadmap (see Phase 2 progress below)
 
 1. Completed the threshold and showroom. Check the review frames below before changing alignment.
 2. Completed guided angles, portfolio routes and first desktop and mobile validation.
@@ -73,4 +73,28 @@ Start with [entrance](docs/review/entrance.jpg), [release](docs/review/bolts.jpg
 
 - 1077683 is the pre-Phase 2 checkpoint. Inventory complete. New imagery uses alternate photographic compositions registered to accessible DOM regions. The same WebP converter prepares each view.
 - destinations.ts maps hashes to rooms, indices and plates. Select by stable names, keep the six classic anchors, and retain #wheel, #rear, #vault and #showroom.
-- Next implement the cockpit, travel and the remaining room-specific interactions. Validate by visiting every item through both input modes and rechecking the legacy paths.
+- 859f8bc records the room registry, content plan and first seven new assets. 314c394 connects all destinations, object controls, portrait glass and driver door, plus both forms of travel. The final refinement pass corrects double exposure during the door cut, adds the working paddle, adjusts viewing angles across screen sizes and gives scrolling text a fading lower edge.
+- The showroom window opens the driver's seat, the hood opens the wind tunnel and the front wheel opens the engine bench. All six destinations remain accessible from the top navigation or Explore on narrow displays. Classic portfolio explicitly opens /portfolio. Shared chat stays mounted across rooms.
+- The driver’s seat was the first priority. The real dimensions of an in-dash display naturally frame a job description. Select a role from the list, tap the steering wheel paddle on landscape displays, use the segmented controls or press the arrow keys. Roles change without replaying the journey.
+- In the tunnel three car studies cycle across ten projects. Switch off the airflow tracing or expand a project for highlights and notes. In the workshop select any of six registered parts. In the gallery choose a lit bay to read a degree, or open the separate course catalogue. In the lounge use the book for interests or the lamp for contact.
+
+### Implementation and resumption
+
+Run npm ci if needed, then npm run dev. Start at http://localhost:3000/#vault or go directly to /#showroom, /#experience/adobe, /#projects/constellation, /#skills/tools, /#education/coursework, /#about/interests or /#contact. Direct hashes, history traversal and reduced motion bypass travel. The previous redirect from root hashes to Classic is retired. Escape skips travel or returns to the hall. Inside a room the arrows change the item. In the hall they change the camera. The optional audio is locally synthesized with Web Audio. No Phase 2 dependency changes.
+
+Keep changes to facts in src/data/profile.ts. Preserve the privacy decisions above. Use src/components/collection/destinations.ts for routing, predecode and asset selection, Collection.tsx for history, sound and interaction, Exhibit.tsx and tour.css for registered HTML controls, Travel.tsx for transitions and passage.ts for the shader. New job companies or project titles must yield unique slugs. Keep old slugs as aliases if renaming. Source illustrations, framing, generation IDs and mark caveats are in ASSETS.md. No temporary stock or demo material.
+
+Retain the original Three.js entrance. Arrival in the cockpit uses a short cut through an open door into the glass display. Other trips use a procedural octagonal tunnel rendered by ray-plane intersections in WebGL 2, with a fade fallback. The passage reuses one context, caps its buffer at 1.45 million pixels and stops drawing after the trip. Only the visible tunnel runs the animated SVG airflow. All portfolio copy is regular HTML. Navigation warms the selected WebP on pointer or keyboard intent. The text can be read even if the illustrated backdrop fails.
+
+### Production review
+
+- Screenshots in [docs/review/phase2](docs/review/phase2) include desktop and mobile destinations, the opening doors, cockpit approach, tunnel and expanded project. Compare [showroom](docs/review/phase2/showroom.jpg), [driver’s seat](docs/review/phase2/experience.jpg) and [mobile driver’s seat](docs/review/phase2/mobile-experience.jpg). Phase 1 frames remain in the parent directory.
+- Next.js 15.3.8 production build, Next lint, standalone TypeScript and git diff --check passed. First-load JS was 127 kB for / and 110 kB for /portfolio. Both routes prerender. /api/ask stays dynamic on the Node server. A local Chromium visit at 1366 × 768 transferred 776,792 bytes of initial subresources excluding HTML, including the vault, hall, font and deferred 3D renderer. The nine new WebPs are each about 150–297 kB and were absent from the initial request list.
+- Trips target 1.55 and 1.65 seconds. The headless browser test observed the travel layer gone after about 1.57 and 2.07 seconds respectively, including screenshot and polling overhead. These measurements do not predict real GPU or network performance.
+- Checked the production preview in Chromium at 320 × 568, 390 × 844, 768 × 1024, 844 × 390, 1440 × 900 and 1920 × 780. Checked every role, project detail, skill group, degree, coursework and lounge links on desktop and phone layouts. Exercised hash reloads, Back and Forward, arrows, skipping, reduced motion, mobile taps, disabled WebGL, a missing workshop image and scrolling text. Classic content and chat UI worked. Chat used a stub for ordinary messages. Direct privacy prompts used the actual server route. Three document paths and personal_bio.txt returned 404. No live Gemini queries, external profile availability checks or deployment.
+
+### Next milestones and limits
+
+1. Check touch scrolling, cropped edges, GPU cost and Web Audio on physical iOS and Android hardware and test on a slow network. Rerun npm run lint, npx tsc --noEmit and npm run build before handoff. Stop dev first or build a separate copy to avoid sharing .next. Check production model responses only with an approved budget.
+2. The rooms use fixed camera illustrations, with small differences in branding, reflections and proportions across angles. The tunnel conveys forward camera travel. There is no full drivable vehicle, continuous 3D orbit or aerodynamic simulation. Consider a redistribution-cleared vehicle mesh and matched door animation for the next pass. Keep the HTML and static fallbacks. Do not simulate employer work or make up project links.
+3. Before publishing, review marks, hosting compatibility and the earlier Git history warning. Preserve the private document boundary. No voice or avatar work is part of this milestone.

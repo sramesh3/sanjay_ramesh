@@ -25,20 +25,21 @@ export default function Travel({
   );
   useEffect(() => {
     if (!trip) return;
-    const canvas = surface.current!;
-    if (!trip.door && !passage.current) passage.current = createPassage(canvas);
+    const { door, to } = trip;
     const start = performance.now();
+    const canvas = surface.current!;
+    if (!door && !passage.current) passage.current = createPassage(canvas);
     let swapped = false,
       frame = 0;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     function draw(now: number) {
-      const phase = (now - start) / (trip!.door ? 1550 : 1650);
+      const phase = (now - start) / (door ? 1550 : 1650);
       if (phase >= 1 || motion.matches) return finish();
       if (!swapped && phase >= 0.3) {
         swapped = true;
-        reveal(trip!.to);
+        reveal(to);
       }
-      if (!trip!.door) passage.current?.draw(phase);
+      if (!door && phase < 0.85) passage.current?.draw(phase);
       frame = requestAnimationFrame(draw);
     }
     frame = requestAnimationFrame(draw);

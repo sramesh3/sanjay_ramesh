@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import {
   ArrowUpRight,
@@ -75,7 +75,11 @@ function Tuner({ room, index, go }: Props) {
         {Array.from({ length: count }, (_, i) => (
           <button
             key={i}
-            aria-label={"Entry " + (i + 1)}
+            aria-label={
+              room in labels
+                ? labels[room as keyof typeof labels][i]
+                : "Entry " + (i + 1)
+            }
             aria-current={index === i ? "step" : undefined}
             onClick={() => go(room, i)}
           />
@@ -99,23 +103,64 @@ function Notes({ items }: { items: string[] }) {
     </ul>
   );
 }
+// Keep an overflow cue on touch devices with invisible native scroll bars.
+function Reader({
+  children,
+  catalog = false,
+}: {
+  children: ReactNode;
+  catalog?: boolean;
+}) {
+  const el = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const node = el.current!;
+    function update() {
+      node.classList.toggle(
+        "continued",
+        node.scrollHeight - node.clientHeight - node.scrollTop > 2,
+      );
+    }
+    const observer = new ResizeObserver(update);
+    observer.observe(node);
+    for (const child of node.children) observer.observe(child);
+    node.addEventListener("scroll", update, { passive: true });
+    return () => {
+      observer.disconnect();
+      node.removeEventListener("scroll", update);
+    };
+  }, []);
+  return (
+    <article
+      className={catalog ? "catalog" : "reader"}
+      ref={el}
+      aria-live="polite"
+      tabIndex={0}
+    >
+      {children}
+    </article>
+  );
+}
 function Cockpit(props: Props) {
   const role = profile.experience[props.index];
   return (
     <div className="dash">
+      <button
+        className="paddle"
+        aria-label="Shift to next role"
+        onClick={() =>
+          props.go("experience", (props.index + 1) % profile.experience.length)
+        }
+      >
+        <span>Next role</span>
+      </button>
       <section className="glass">
         <Selector {...props} />
-        <article
-          key={role.company}
-          tabIndex={0}
-          className="reader"
-          aria-live="polite"
-        >
+        <Reader key={role.company}>
           <h2>{role.company}</h2>
           <h3>{role.title}</h3>
           <p className="period">{role.dateRange}</p>
           <Notes items={role.bullets} />
-        </article>
+        </Reader>
         <Tuner {...props} />
       </section>
     </div>
@@ -197,13 +242,15 @@ function Tunnel(props: Props) {
       </div>
       <div className="editorial">
         <Selector {...props} />
-        <article
-          key={index + String(open)}
-          className="reader"
-          tabIndex={0}
-          aria-live="polite"
-        >
-          <h2>{project.title}</h2>
+        <Reader key={index + String(open)}>
+          <h2>
+            {project.title.split(" ").map((word, i) => (
+              <span key={i}>
+                {i > 0 ? " " : null}
+                <span className="title-word">{word}</span>
+              </span>
+            ))}
+          </h2>
           {!open ? (
             <>
               <p>{project.description}</p>
@@ -212,7 +259,7 @@ function Tunnel(props: Props) {
           ) : (
             <Notes items={[...project.highlights, ...(project.notes ?? [])]} />
           )}
-        </article>
+        </Reader>
         <button
           className="expand"
           aria-expanded={open}
@@ -263,14 +310,14 @@ function Workshop(props: Props) {
       </div>
       <div className="editorial">
         <Selector {...props} />
-        <article className="reader" key={index} tabIndex={0} aria-live="polite">
+        <Reader key={index}>
           <h2>{selected}</h2>
           <ul className={selected === "certifications" ? "notes" : "parts"}>
             {profile.skills[selected].map((s) => (
               <li key={s}>{s}</li>
             ))}
           </ul>
-        </article>
+        </Reader>
         <Tuner {...props} />
       </div>
     </section>
@@ -278,10 +325,11 @@ function Workshop(props: Props) {
 }
 function Gallery({ index, go }: Props) {
   const entries = [profile.education[1], profile.education[0]];
+  const [previous, setPrevious] = useState(1);
   return (
     <section className={"gallery bay-" + index}>
       <h1 className="museum-label">Education</h1>
-      <div className="bays">
+      <div className="bays" inert={index === 2}>
         {entries.map((degree, i) => (
           <button
             key={degree.degree}
@@ -293,14 +341,14 @@ function Gallery({ index, go }: Props) {
         ))}
       </div>
       {index === 2 ? (
-        <article className="catalog" tabIndex={0}>
+        <Reader catalog>
           <h2>Relevant coursework</h2>
           <ul>
             {profile.coursework.map((course) => (
               <li key={course}>{course}</li>
             ))}
           </ul>
-        </article>
+        </Reader>
       ) : (
         <article className="plaque" key={index} aria-live="polite">
           <h2>{entries[index].degree}</h2>
@@ -316,7 +364,10 @@ function Gallery({ index, go }: Props) {
       <button
         className="courses"
         aria-expanded={index === 2}
-        onClick={() => go("education", index === 2 ? 1 : 2)}
+        onClick={() => {
+          if (index !== 2) setPrevious(index);
+          go("education", index === 2 ? previous : 2);
+        }}
       >
         {index === 2 ? (
           <>
@@ -358,12 +409,7 @@ function Lounge({ room, index, go }: Props) {
       </div>
       <div className="editorial">
         <h1 className="museum-label">{rooms[room]}</h1>
-        <article
-          className="reader"
-          tabIndex={0}
-          key={room + index}
-          aria-live="polite"
-        >
+        <Reader key={room + index}>
           <div className="author">
             <Image
               width={70}
@@ -396,7 +442,7 @@ function Lounge({ room, index, go }: Props) {
               <p key={line}>{line}</p>
             ))
           )}
-        </article>
+        </Reader>
         <div className="pages">
           {["About", "Interests", "Contact"].map((label, i) => (
             <button
