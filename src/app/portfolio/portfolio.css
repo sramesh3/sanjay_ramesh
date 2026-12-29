@@ -1,0 +1,52 @@
+.portfolio{--column:clamp(200px,24vw,330px);color:#cfcdca;line-height:1.75}
+.portfolio header,.portfolio header a,.portfolio nav,.links,.links a,.portfolio h2{display:flex;align-items:center}
+.portfolio header{position:sticky;top:0;z-index:3;padding:0 var(--edge);justify-content:space-between;min-height:80px;font-weight:600;color:white;font-size:14px;border-bottom:1px solid #ffffff1c;background:#101010fa}
+.portfolio header a,.links a{gap:10px;min-height:42px}
+.portfolio nav,.links{gap:2.2vw}
+.portfolio header>a:last-child,.portfolio h2 span,.kicker,.dates,.portfolio .role{color:var(--amber)}
+.portfolio main{width:min(1140px,100% - 2 * var(--edge));margin:auto}
+.portfolio section{padding:80px 0;scroll-margin-top:70px}
+.portfolio h1,.portfolio h2,.portfolio h3,.portfolio strong,.links{color:var(--white)}
+.portfolio h1{font-size:clamp(42px,6vw,92px);font-weight:550;letter-spacing:-.065em;line-height:1.05;margin:18px 0 26px}
+.portfolio h2{gap:22px;margin-bottom:40px;font-size:clamp(36px,4vw,60px);line-height:1.1;font-weight:500;letter-spacing:-.045em}
+.portfolio h2 span,.kicker,.dates{letter-spacing:.13em;font-weight:700;font-size:12px;text-transform:uppercase}
+.portfolio h3,.portfolio strong{font-size:clamp(19px,1.6vw,26px);line-height:1.35;letter-spacing:-.02em;font-weight:600;display:block;margin-bottom:6px}
+.portfolio p{max-width:68ch}
+.portfolio p+p{margin-top:12px}
+.portfolio article,.portfolio summary{border-top:1px solid #ffffff26;padding:32px 0;display:grid;grid-template-columns:var(--column) 1fr}
+.portfolio summary{cursor:pointer;grid-template-columns:var(--column) 1fr 36px;list-style:none}
+.portfolio summary::-webkit-details-marker{display:none}
+.portfolio summary svg{justify-self:end;color:var(--amber)}
+.portfolio details[open] svg{transform:rotate(45deg)}
+.portfolio summary:hover strong{color:var(--amber)}
+.portfolio li{margin:10px 0 0 18px;list-style:disc;padding-left:6px}
+.portfolio li::marker{color:#bda588}
+.portfolio .spec{padding:0 32px 30px var(--column);margin-top:-20px}
+.spec .role{margin-top:18px;font-size:14px}
+.links{margin-top:22px;flex-wrap:wrap;font-weight:600;font-size:15px}
+.links svg{width:16px;color:var(--amber)}
+#about{display:grid;grid-template-columns:1fr 31%;align-items:center;gap:7%;padding:clamp(60px,10vh,150px) 0}
+#about img{width:100%;height:auto;aspect-ratio: .86;object-fit:cover;object-position:50% 20%;border-radius:5px}
+#skills h3{text-transform:capitalize;font-size:18px}
+#skills article{padding:22px 0}
+#contact{border-top:1px solid #ffffff30;padding-bottom:160px}
+#contact .primary{margin-top:28px}
+@media(max-width:970px){
+  .portfolio header{flex-wrap:wrap;padding-top:8px}
+  .portfolio nav{order:3;width:100%;justify-content:space-between;overflow:auto;gap:18px}
+  .portfolio section{scroll-margin-top:90px}
+}
+@media(max-width:740px){
+  .portfolio header,.portfolio nav{font-size:13px}
+  .portfolio header svg:first-child{width:48px}
+  .portfolio section{padding:50px 0}
+  .portfolio article,.portfolio summary{display:block;padding:23px 0;position:relative}
+  .portfolio .spec{padding-left:0;padding-right:0}
+  .portfolio summary>span{display:block;padding-right:26px}
+  .portfolio summary svg{position:absolute;top:28px;right:0}
+  .dates{display:block;margin-bottom:8px;font-size:11px}
+  .portfolio h2{margin-bottom:26px}
+  .portfolio .links{gap:0 16px;font-size:14px}
+  #about{display:flex;align-items:start;gap:25px;flex-direction:column-reverse;padding:44px 0}
+  #about img{width:128px;height:138px}
+}

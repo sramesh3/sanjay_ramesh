@@ -18,3 +18,14 @@ An engineered threshold, then one low, wide hero shot under a suspended softbox.
 4. Future refinement should cover measured device quality tiers, better reflections and additional real geometry if suitable licensed assets become available. Prioritize actual device testing.
 
 Use npm ci, npm run dev and localhost:3000. Check npm run lint, npx tsc --noEmit and npm run build before handoff. Stop development before building because they share .next.
+
+## Threshold and showroom • implemented
+
+- src/components/collection/Collection.tsx handles vault, opening and view actions. Share /#vault, /#showroom, /#wheel or /#rear. VaultStage.tsx decodes responsive images, imports the renderer and tears it down on arrival. The entrance has a 4.55 s clock with a bounded wait and a skip path. Web Audio cues in sound.ts are opt-in.
+- vault.ts uses the plate's pixel coordinate system and a moving perspective camera. mechanism.ts contains the extruded gear pair, bolt and piston groups. The horizontal floor reprojects the plate with light spill. The showroom uses directed photographic angles, with no freely orbitable vehicle. The reflection is approximate and the threshold is a shallow set.
+- Chromium previews caught a lens border during travel, weak metal reflections and mobile control collisions. Corrected the timing, added studio reflections and changed mobile controls. Check smaller phones and the transition again after UI changes.
+
+## Classic portfolio • implemented
+
+- /portfolio is server-rendered from the same profile. All five roles, nine expandable project entries, both degrees and all skill groups are available. Direct PDF in public and generator in scripts/resume.py. Review the résumé before publishing. The chat UI retains the original request format, history and endpoint.
+- Next step is to retire unused legacy visual modules that fail lint, then run the production build and browser tests. No backend migration is needed.
