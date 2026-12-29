@@ -1,4 +1,21 @@
-# The private collection
+# Phase 2 · Inside the collection
+
+## Concept and inventory
+
+Follow the car from the turntable to its cockpit, the test facility and the gallery upstairs. A visitor should always know what a physical cue will open, with the same destinations reachable by name. The showroom stays the home position. Classic mode is a separate choice. The intro, sound control, lighting, camera studies and chat survive across the new flow.
+
+The source of truth is src/data/profile.ts, shared by both modes and the assistant. The older personal_bio.txt is not the site profile. The following is a coverage map, not a second copy of the descriptions.
+
+- Showroom and collector’s lounge — name, original headline, profile portrait, three about paragraphs. Interests include sports, film and TV, languages, music and food. The lounge also contains email, GitHub and LinkedIn. No personal document or graduation dates. No separate extracurricular record or project URLs are present.
+- Driver’s seat — six positions for Georgia Tech CS 7470 Graduate Head TA, Contextual Computing Group Student Researcher & Developer (PopSign), Adobe Acrobat iOS, Cox Enterprises, Brain Trauma Assessment Protocol at Georgia Tech VIP and VDart. Every role retains company, title, date range, and all accomplishments. Research is also represented by the segmentation and retrieval projects.
+- Wind tunnel — SemEval-2027 RETECO, Constellation, Deep Learning for Vertebra Segmentation, SkillForge, Personal Portfolio Website, Sentiment Analysis of Amazon Reviews, Greenplate, SwapSpot, Business Supply Express and DineSmart. Include the description, full technology list, highlights and optional notes of each. Project names keep their identifying years, with no date fields. The airflow and cars are exhibit design only.
+- Engine workshop — languages, frameworks, libraries, tools, methodologies and certifications. Six component positions, with plain text access to every item. No scores.
+- Heritage gallery — Georgia Tech M.S. and B.S. in Computer Science, statuses, GPAs and all specializations. Fifteen relevant courses form a separate collection, independent of either degree.
+- Chat stays in the shared layout. The original Gemini server endpoint retains its privacy handling. No avatar, voice, external product demos or employer data.
+
+## Phase 1 history
+
+The private collection
 
 An engineered threshold, then one low, wide hero shot under a suspended softbox. Graphite metal, neutral whites, warm machined highlights and reflected amber unify both rooms. Keep direct routes to career information. Voice and avatars are out of scope.
 
@@ -40,7 +57,7 @@ Start with [entrance](docs/review/entrance.jpg), [release](docs/review/bolts.jpg
 - Manually inspected captured frames. Checked keyboard angle changes, history, reload, skip, sound control, high beams, reduced motion, missing entrance asset and unavailable WebGL. Tested classic anchors, legacy /#education redirection, expandable projects, the removal of document access, and hrefs for email, GitHub and LinkedIn. External profiles were not tested for availability. No per-project destinations are present in the profile.
 - Chat UI submission and response used a local stub. An empty request to the real endpoint returned 400. A mocked model tested history, profile grounding, a 503 retry and response parsing in the original route. Live Gemini quota, availability and answer quality are unverified.
 
-## Next work
+## Original follow-up list (superseded by Phase 2)
 
 1. Review automotive branding before release. Check on real iOS Safari, Android Chrome, slower GPUs and a wide monitor. Listen on physical speakers. Test the deployed chatbot with an authorized model key and budget. Check the hosting provider's supported Next.js releases before deployment.
 2. Refine contact shadows between real-time hardware and the baked jambs. Thin gear highlights can shimmer. The floor spill approximates reflections and the interior reveals a change in floor texture at the sill. High beams use an aligned light overlay. The hall has three curated views and fixed reflections, without a continuous 3D orbit or accurate simulation of optics. Responsive framing varies and panoramic or square displays can crop details.
@@ -51,3 +68,9 @@ Start with [entrance](docs/review/entrance.jpg), [release](docs/review/bolts.jpg
 - The profile now covers Graduate Head TA duties, Contextual Computing Group research including PopSign, SemEval-2027 RETECO, Constellation, and the revised experience and skills. Education uses status only. The public contact remains the Georgia Tech address.
 - Keep the website self-contained. No downloadable résumé, no degree dates, and no personal document in public. The original uploaded document stayed outside the project. The previous generated PDF and generator were removed. Older local commits still contain the generated file, so use a clean snapshot or squash before publishing the branch history.
 - The chat route handles direct requests for degree dates or documents locally and checks generated answers. Verified both spellings of résumé, CV requests, date questions, normal TA questions, and a simulated model reply. Both PDF filenames returned HTTP 404 on the isolated production preview. Updated review screenshots. The rebuilt Next.js pages report 110 kB and 111 kB first-load JS.
+
+## Phase 2 progress
+
+- 1077683 is the pre-Phase 2 checkpoint. Inventory complete. New imagery uses alternate photographic compositions registered to accessible DOM regions. The same WebP converter prepares each view.
+- destinations.ts maps hashes to rooms, indices and plates. Select by stable names, keep the six classic anchors, and retain #wheel, #rear, #vault and #showroom.
+- Next implement the cockpit, travel and the remaining room-specific interactions. Validate by visiting every item through both input modes and rechecking the legacy paths.

@@ -16,3 +16,17 @@ Use npm run plates -- NAME source.png with the basename from this table. Sharp e
 Manrope Variable is self-hosted via @fontsource-variable/manrope, SIL OFL 1.1. Lucide icons use ISC and MIT. Three.js uses MIT. See public/collection/notices.txt for required notices copied from the installed packages. Existing public/images files are supplied by the site owner, unchanged, with no additional redistribution rights assumed.
 
 Original project code supplies the SR and name outlines (Brand.tsx, public/sr.svg), gear and lighting geometry (mechanism.ts and vault.ts) and Web Audio effects (sound.ts). No third-party audio.
+
+## Phase 2
+
+New original OpenAI image generation outputs, under the same terms and automotive mark caveat above. These are full-frame illustration assets. No stock photo attribution or paid media. All receive Sharp WebP encoding at quality 92. Replace via the same plate script and preserve the indicated framing.
+
+| Plate under public/collection | Purpose and registration | Generation ID |
+|---|---|---|
+| cockpit.webp | GT3 console, display bounds 35–94% horizontal and 22–79% vertical | 544e43f5-bd44-4e8a-948f-b27c249f89fa |
+| aero.webp | Red wind tunnel reference, side elevation | c2ab0a91-0cc4-4f23-a445-a16d421bba84 |
+| green.webp | Green GT, same camera as aero | 1e2924f4-77af-4c27-917d-58a057f307a0 |
+| silver.webp | Silver prototype, same camera as aero | bdf27073-252a-45f4-828f-9cf5cc83e82c |
+| bench.webp | Engine with six registered inspection points | 9f9b82f5-6c6d-48c4-90e7-6c2df6955ff1 |
+| lounge.webp | Lounge with car through window and open book | 566f9620-9c5c-42b8-a0d8-72d0e5cdcfea |
+| heritage.webp | Two museum bays, car centers at 27% and 73% | d2c9f1c3-15c0-4efe-9ec4-636312abd53b |

@@ -2,9 +2,21 @@
 import sharp from "sharp";
 const [name, input] = process.argv.slice(2);
 if (
-  !["vault", "vault-tall", "hall", "hall-tall", "wheel", "rear"].includes(
-    name,
-  ) ||
+  ![
+    "vault",
+    "vault-tall",
+    "hall",
+    "hall-tall",
+    "wheel",
+    "rear",
+    "cockpit",
+    "aero",
+    "green",
+    "silver",
+    "bench",
+    "heritage",
+    "lounge",
+  ].includes(name) ||
   !input
 ) {
   throw Error("Pass a registered plate name and its source file");
