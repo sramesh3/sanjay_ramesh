@@ -42,4 +42,4 @@ The service passage is drawn by the original WebGL shader in passage.ts. Wind tu
 
 ## Phase 3
 
-The temporary in-world guide stand in host.ts uses original Three.js geometry and the existing owner-supplied public/images/profile.jpeg through the local Next image optimizer. It adds no new likeness files. No commercial avatar service, motion library or additional license was used. The unused optional host.glb path is reserved for an approved redistributable character. Keep all private reference photos outside public and Git. See AI_COMPANION.md.
+The stylized host in portrait.ts and host.ts uses original procedural Three.js geometry and joint animation. The owner-supplied public/images/profile.jpeg was viewed locally as a visual reference for the face, hair, chain and polo. The guide itself does not fetch the photo. Body proportions, trousers and shoes are artistic approximations. No commercial avatar service, motion library or additional license was used. The unused optional host.glb path is reserved for an approved redistributable character. Keep all private reference photos outside public and Git. See AI_COMPANION.md.

@@ -3,7 +3,8 @@
 The [companion implementation and audit](AI_COMPANION.md) supersedes the older chatbot and avatar notes below. The shared public profile, document restrictions, interactive showroom, wind tunnel, Classic mode and optional sound remain. No voice features or external photo processing.
 
 - Completed the baseline audit, local fact selection and bounded Gemini fallback, validated room and entry actions, visitor-controlled tours and visual review in Chromium. See the [showroom guide](docs/review/companion/showroom.jpg).
-- The portrait stand is a temporary scene fixture. A local GLB loader and clip controller are ready for integration testing. A realistic character has not been authored. Next collect private multi-view references, verify the rig and likeness, then test lighting, performance and gesture behavior on actual devices.
+- Milestones 4–6 use the revised stylized target. [The 3D guide](docs/review/companion/arrival.jpg) is visible on arrival, selectable in the hall and [wind tunnel](docs/review/companion/tunnel.jpg), and responds to conversation and navigation. The Projects guide can open the current project's highlights with visitor confirmation. Classic and fallback views retain text access. The figure uses the existing portrait as a visual reference, with approximate body proportions. No additional photos are needed now.
+- Next verify touch and GPU behavior on physical devices. The optional multi-view GLB upgrade and its acceptance checks are in AI_COMPANION.md.
 - Before deployment verify provider access, configure service-wide budgets and review the Git privacy note below. Run node --test scripts/companion.test.cjs alongside lint, type and production checks.
 
 # Phase 2 · Inside the collection
