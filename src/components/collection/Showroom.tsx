@@ -91,7 +91,7 @@ export default function Showroom({
     >
       <canvas
         ref={canvas}
-        aria-label="3D showroom. Drag to orbit. Use W A S D to walk, left and right arrows to approach doors, Enter to step inside and Home to return."
+        aria-label="3D showroom. Select the guide or use Ask Sanjay to chat. Drag to orbit. Use W A S D to walk, left and right arrows to approach doors, Enter to step inside and Home to return."
       />
       {!state && (
         <span className="load-status" role="status">
@@ -113,7 +113,7 @@ export default function Showroom({
                 {state.hint ||
                   (walking
                     ? "Drag to look · Tap floor or use WASD"
-                    : "Drag to orbit · Zoom · Select car or door")}
+                    : "Drag to orbit · Select the guide, car or door")}
               </span>
             )}
             <div className="drive-bar">

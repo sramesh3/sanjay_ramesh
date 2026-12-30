@@ -1,4 +1,6 @@
 import * as T from "three";
+import { greet } from "@/companion/bridge";
+import { host } from "./host";
 import { studio } from "./studio";
 
 // Illustrative streaks follow three-dimensional splines around the cabin.
@@ -53,11 +55,13 @@ export function wind(canvas: HTMLCanvasElement, toggle: () => void) {
     stopped = false,
     frame = 0,
     last = 0;
+  let display = -1;
   const target = new T.Color();
   const dist = 5.66;
   function schedule() {
     if (!stopped && ready && !frame) frame = requestAnimationFrame(render);
   }
+  const companion = host(scene, schedule, true);
   function render(time: number) {
     frame = 0;
     const dt = Math.min((time - last) / 1000, 0.1);
@@ -71,13 +75,15 @@ export function wind(canvas: HTMLCanvasElement, toggle: () => void) {
     camera.position.set(-Math.sin(az) * dist, h, -Math.cos(az) * dist);
     camera.lookAt(0, 0.76, 0);
     camera.fov = T.MathUtils.radToDeg(
-      2 * Math.atan((4.35 * height) / (dist * w)),
+      2 * Math.atan((4.73 * height) / (dist * w)),
     );
-    camera.setViewOffset(w, height, -w * 0.15, 0, w, height);
+    camera.setViewOffset(w, height, -w * 0.173, 0, w, height);
     camera.updateProjectionMatrix();
     if (!reduced.matches) clock.value += dt * 0.95;
+    const acting = companion.tick(dt, camera);
     stage.render();
     if (
+      acting ||
       (traces.visible && !reduced.matches) ||
       Math.abs(goal - az) > 0.001 ||
       Math.abs(target.r - stage.body.color.r) > 0.001
@@ -142,7 +148,13 @@ export function wind(canvas: HTMLCanvasElement, toggle: () => void) {
         ),
         camera,
       );
-      if (ray.intersectObject(car, true).length) toggle();
+      const hit = ray.intersectObjects(
+        companion.root.visible ? [car, companion.root] : [car],
+        true,
+      )[0];
+      if (!hit) return;
+      if (companion.root.getObjectById(hit.object.id)) greet();
+      else toggle();
     },
     opts,
   );
@@ -168,7 +180,9 @@ export function wind(canvas: HTMLCanvasElement, toggle: () => void) {
     set(index: number, air: boolean) {
       const tint = colors[index % colors.length];
       if (target.getHex() !== tint) {
-        const angle = [1.25, 1.85, 2.52, 0.78, 1.57][index % 5];
+        if (index !== display && ready) companion.present();
+        display = index;
+        const angle = [1.25, 1.85, 2.52, 1.08, 1.57][index % 5];
         goal = az + Math.atan2(Math.sin(angle - az), Math.cos(angle - az));
         target.setHex(tint);
       }
@@ -179,6 +193,7 @@ export function wind(canvas: HTMLCanvasElement, toggle: () => void) {
       stopped = true;
       abort.abort();
       cancelAnimationFrame(frame);
+      companion.stop();
       stage.close();
     },
   };

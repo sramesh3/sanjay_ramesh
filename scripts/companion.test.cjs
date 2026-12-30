@@ -203,3 +203,26 @@ test("Only available scene actions execute, never during travel or from stale co
   assert.equal(visit(action, "#showroom"), false);
   assert.equal(calls, 1);
 });
+test("The articulated likeness has finite geometry, grounded feet and bounded complexity", (t) => {
+  const T = require("three");
+  const { portrait } = require("../src/components/collection/portrait.ts");
+  const { model, head, eyes, left, right } = portrait();
+  const box = new T.Box3().setFromObject(model, true);
+  assert.equal(box.min.y, 0);
+  assert.ok(box.max.y > 1.65 && box.max.y < 1.9);
+  assert.equal(eyes.parent, head);
+  for (const arm of [left, right]) assert.equal(arm.elbow.parent, arm.shoulder);
+  let meshes = 0,
+    triangles = 0;
+  model.traverse((n) => {
+    if (!n.isMesh) return;
+    meshes++;
+    const g = n.geometry;
+    for (const a of Object.values(g.attributes))
+      assert.ok(a.array.every(Number.isFinite));
+    assert.ok(g.index.array.every((i) => i < g.attributes.position.count));
+    triangles += g.index.count / 3;
+  });
+  t.diagnostic(meshes + " meshes / " + triangles + " triangles");
+  assert.ok(meshes <= 16 && triangles < 60000);
+});

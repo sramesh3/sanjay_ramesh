@@ -1,4 +1,5 @@
 import * as T from "three";
+import { greet } from "@/companion/bridge";
 import { host } from "./host";
 import { bearing, radius, studio } from "./studio";
 import { destinations, Room } from "./destinations";
@@ -39,7 +40,7 @@ export function drive(
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   let width = canvas.clientWidth,
     height = canvas.clientHeight;
-  let pos = initial(width < height),
+  let pos = initial(width <= height),
     home = true;
   let goal: Position | undefined,
     selected = -1,
@@ -87,13 +88,16 @@ export function drive(
       false,
     );
     if (home) {
-      pos = initial(width < height);
+      pos = initial(width <= height);
       goal = undefined;
     }
     schedule();
   }
-  function project() {
-    const portrait = width < height;
+  let focus = 0;
+  const closeUp = new T.Vector3(),
+    orientation = new T.Quaternion();
+  function project(dt: number) {
+    const portrait = width <= height;
     camera.position.set(
       Math.sin(pos.angle) * pos.distance,
       pos.height,
@@ -101,19 +105,52 @@ export function drive(
     );
     camera.rotation.set(pos.pitch, pos.yaw + Math.PI, 0, "YXZ");
     camera.fov = portrait
-      ? Math.min(86, Math.max(47, (28 * height) / width))
-      : Math.min(56, Math.max(34, (65 * height) / width));
+      ? Math.min(86, Math.max(47, (32 * height) / width))
+      : Math.min(65, Math.max(34, (65 * height) / width));
     if (pos.mode === "walk") camera.fov = Math.max(60, camera.fov);
+    // Frame the guide only at the welcome view. Manual camera controls
+    // always take precedence, and minimizing returns to the same scene.
+    const stacked = portrait && height >= 680;
+    const target =
+      home && companion.engaged && (stacked || (width > 790 && !portrait))
+        ? 1
+        : 0;
+    focus = motion.matches
+      ? target
+      : T.MathUtils.lerp(focus, target, 1 - Math.exp(-dt * 6));
+    if (Math.abs(focus - target) < 0.002) focus = target;
+    const offset = portrait ? -0.095 : -0.144;
+    if (focus) {
+      const guide = companion.root;
+      closeUp
+        .set(0, 1.53, 1.43)
+        .applyQuaternion(guide.quaternion)
+        .add(guide.position);
+      camera.position.lerp(closeUp, focus);
+      orientation.setFromEuler(
+        new T.Euler(stacked ? 0.064 : -0.066, guide.rotation.y, 0, "YXZ"),
+      );
+      camera.quaternion.slerp(orientation, focus);
+      camera.fov = T.MathUtils.lerp(camera.fov, stacked ? 56 : 39, focus);
+    }
     camera.setViewOffset(
       width,
       height,
-      portrait ? 0 : -width * 0.144 * pos.offset,
-      portrait ? -height * 0.013 * pos.offset : 0,
+      width *
+        T.MathUtils.lerp(
+          offset * pos.offset,
+          stacked ? 0 : Math.max(0.17, 214 / width),
+          focus,
+        ),
+      portrait
+        ? height * T.MathUtils.lerp(-0.013 * pos.offset, 0.225, focus)
+        : 0,
       width,
       height,
     );
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
+    return focus !== target;
   }
   function animate(t: number) {
     if (!goal) return;
@@ -173,7 +210,7 @@ export function drive(
       );
     }
     animate(dt);
-    project();
+    const focusing = project(dt);
     let opening = false;
     near = -1;
     doors.forEach(({ bay, leaves, open, label, signMesh }, i) => {
@@ -196,7 +233,7 @@ export function drive(
         (leaf, k) =>
           (leaf.position.x = (k ? 1 : -1) * (1.2 + 2.34 * doors[i].open)),
       );
-      signMesh.visible = len > 5.4 && !(home && (width < height || i !== 0));
+      signMesh.visible = len > 5.4 && !(home && (width <= height || i !== 0));
       label.color.set(active ? 0xffcb8a : 0xffffff);
       if (active && len < 1.08 && moving && f > 0) {
         held.clear();
@@ -208,14 +245,14 @@ export function drive(
     update();
     const acting = companion.tick(dt, camera);
     stage.render();
-    if (goal || opening || moving || acting) schedule();
+    if (goal || opening || moving || acting || focusing) schedule();
   }
   function reset() {
     held.clear();
     stick.set(0, 0);
     hint = "";
     selected = -1;
-    goal = initial(width < height);
+    goal = initial(width <= height);
     pos.mode = "orbit";
     home = true;
     schedule();
@@ -227,7 +264,7 @@ export function drive(
     hint = "";
     selected = -1;
     pos.mode = "orbit";
-    const distance = width < height ? 9 : 6.7;
+    const distance = width <= height ? 9 : 6.7;
     goal = {
       ...pos,
       distance,
@@ -278,7 +315,12 @@ export function drive(
       camera,
     );
     const hit = ray.intersectObjects(
-      [car, ...doors.map((d) => d.bay), stage.floor],
+      [
+        car,
+        ...doors.map((d) => d.bay),
+        stage.floor,
+        ...(companion.root.visible ? [companion.root] : []),
+      ],
       true,
     )[0];
     if (!hit || hit.object === stage.floor) {
@@ -289,6 +331,8 @@ export function drive(
     }
     let n: T.Object3D | null = hit.object;
     while (n) {
+      if (n === companion.root)
+        return { guide: true, hint: "Ask Sanjay · AI guide" };
       if (n.userData.room) {
         const room: Room = n.userData.room;
         const i = destinations.indexOf(room);
@@ -319,7 +363,8 @@ export function drive(
   function tap(x: number, y: number) {
     const h = pick(x, y);
     if (!h) return;
-    if (h.room) enter(h.room);
+    if (h.guide) greet();
+    else if (h.room) enter(h.room);
     else if (h.i !== undefined) {
       if (h.i === near) enter(destinations[h.i]);
       else visit(h.i);

@@ -34,6 +34,7 @@ import {
 } from "@/companion/catalog";
 import {
   classic,
+  greetEvent,
   serverSnapshot,
   signal,
   snapshot,
@@ -109,19 +110,34 @@ export default function ChatWidget() {
     if (log.current) log.current.scrollTop = log.current.scrollHeight;
   }, [history, busy, open, notice, tour, atStop]);
   useEffect(() => {
+    const last = history.at(-1);
+    const explaining = open && !hidden && !context.busy && !busy && last?.reply;
     signal(
-      !open
+      hidden
         ? "hidden"
         : context.busy
           ? "travelling"
-          : busy
-            ? "thinking"
-            : history.length
-              ? "explaining"
-              : "attentive",
+          : !open
+            ? "idle"
+            : busy
+              ? "thinking"
+              : explaining
+                ? "explaining"
+                : "attentive",
     );
-    return () => signal("hidden");
-  }, [busy, context.busy, history.length, open]);
+    if (explaining) {
+      const timer = setTimeout(() => signal("attentive"), 1850);
+      return () => clearTimeout(timer);
+    }
+  }, [busy, context.busy, history, open, hidden]);
+  useEffect(() => {
+    function greet() {
+      setOpen(true);
+      field.current?.focus({ preventScroll: true });
+    }
+    window.addEventListener(greetEvent, greet);
+    return () => window.removeEventListener(greetEvent, greet);
+  }, []);
   useEffect(() => () => request.current?.abort(), []);
   useEffect(() => {
     if (atStop || context.busy) pending.current = undefined;

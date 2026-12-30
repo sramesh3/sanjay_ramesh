@@ -177,3 +177,20 @@ body:has(.ask section) .tour:has(.live.ready) .caption {
     padding: 2px 12px;
   }
 }
+@media (orientation: portrait) and (min-height: 680px) {
+  body:has(.live.ready.at-home:not([hidden])) .ask section {
+    height: 51dvh;
+    right: calc(50vw - var(--edge) - min(203px, 50vw - var(--edge)));
+  }
+}
+body:has(.ask section) .live.at-home:after {
+  background: linear-gradient(
+    #040404bb,
+    transparent 16%,
+    transparent 76%,
+    #050506d9
+  );
+}
+body:has(.ask section) .live.at-home .guidance {
+  visibility: hidden;
+}

@@ -49,15 +49,22 @@ export function visit(action: unknown, from: string) {
   return true;
 }
 export type Behavior =
+  | "idle"
   | "hidden"
   | "attentive"
   | "thinking"
   | "explaining"
   | "travelling";
 export const presenceEvent = "collection:guide";
-let pose: Behavior = "hidden";
+export const greetEvent = "collection:greet";
+export function greet() {
+  if (!state.busy && pose !== "hidden")
+    window.dispatchEvent(new Event(greetEvent));
+}
+let pose: Behavior = "idle";
 export const behavior = () => pose;
 export function signal(behavior: Behavior) {
+  if (pose === behavior) return;
   pose = behavior;
   window.dispatchEvent(new CustomEvent(presenceEvent, { detail: behavior }));
 }

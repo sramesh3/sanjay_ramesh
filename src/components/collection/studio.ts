@@ -23,7 +23,7 @@ function panel(
   return map;
 }
 
-function dispose(root: T.Object3D) {
+export function dispose(root: T.Object3D) {
   const materials = new Set<T.Material>();
   root.traverse((node) => {
     if (
