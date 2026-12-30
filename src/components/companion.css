@@ -1,0 +1,179 @@
+.ask section {
+  width: min(406px, 100vw - 2 * var(--edge));
+  height: min(562px, 100dvh - 138px);
+  background: linear-gradient(145deg, #201f1e, #101011 54%);
+  border-color: #ffdeaf42;
+  box-shadow: 0 20px 85px #000a;
+}
+.ask header {
+  background: linear-gradient(120deg, #302920aa, #1112);
+  padding: 16px 18px;
+}
+.ask header strong {
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.ask header p {
+  margin-top: 3px;
+  font-size: 11px;
+}
+.guide-icons,
+.guide-location,
+.guide-actions,
+.guide-tour div,
+.guide-tour button,
+.guide-actions button,
+.guide-actions a {
+  display: flex;
+  align-items: center;
+}
+.guide-icons button,
+.guide-tour button {
+  min-height: 34px;
+  min-width: 33px;
+  display: grid;
+  place-items: center;
+}
+.guide-tour button:last-child {
+  display: flex;
+  font-weight: 700;
+  color: var(--amber);
+}
+.guide-location {
+  color: var(--amber);
+  gap: 7px;
+  font-size: 12px;
+  padding: 10px 18px;
+  border-bottom: 1px solid #ffffff20;
+}
+.guide-location span,
+.guide-tour p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.guide-tour {
+  padding: 5px 18px 12px;
+  background: #ffbc7010;
+  border-bottom: 1px solid #ffbc7040;
+  font-size: 13px;
+}
+.guide-tour strong {
+  flex: 1;
+  color: #ffce93;
+}
+.ask .log {
+  min-height: 64px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #806749 transparent;
+}
+.log h2 {
+  font-size: 24px;
+  line-height: 1.22;
+  max-width: 15em;
+  letter-spacing: -0.035em;
+  font-weight: 550;
+  margin: 6px 0 12px;
+}
+.log p {
+  color: #efece7;
+  margin-bottom: 14px;
+}
+.log .user {
+  background: #39342e;
+  color: #fff;
+  margin-top: 6px;
+}
+.guide-actions {
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 8px 0 16px;
+}
+.guide-actions button,
+.guide-actions a {
+  border: 1px solid #ffcf9244;
+  background: #ffb65308;
+  border-radius: 14px;
+  min-height: 35px;
+  padding: 6px 12px;
+  gap: 5px;
+  text-align: left;
+  line-height: 1.35;
+  font-size: 13px;
+  color: #ffd39e;
+}
+.guide-actions svg,
+.guide-location svg {
+  flex: none;
+}
+.guide-actions button:hover,
+.guide-actions a:hover {
+  background: #ffbc7020;
+}
+.ask .log button:disabled {
+  opacity: 0.55;
+}
+.log p button {
+  color: var(--amber);
+}
+.ask .ask-trigger.dormant {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  opacity: 0.65;
+  align-self: flex-end;
+}
+.ask .ask-trigger.dormant:hover {
+  opacity: 1;
+}
+@media (max-height: 530px) {
+  .ask section {
+    height: calc(100dvh - 30px);
+    bottom: calc(15px - var(--bottom));
+  }
+  .ask header,
+  .ask form {
+    padding: 6px 14px;
+  }
+  .guide-location {
+    padding: 5px 14px;
+  }
+  .ask .log {
+    padding: 9px 14px;
+  }
+  .guide-tour {
+    padding: 0 14px 6px;
+  }
+}
+body:has(.ask section) .tour:has(.live.ready) .caption {
+  display: none;
+}
+.stop-note {
+  border-left: 2px solid var(--amber);
+  padding-left: 12px;
+  font-size: 13px;
+}
+/* Keep the dashboard glass unobstructed while a visitor compares roles. */
+@media (min-width: 1150px) and (orientation: landscape) {
+  body:has(.glass) .ask section {
+    position: fixed;
+    right: auto;
+    left: 2.5vw;
+    bottom: calc(var(--bottom) + 58px);
+    width: min(390px, 24.6vw);
+  }
+}
+.privacy-note {
+  display: block;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #c4bdb4;
+  padding: 5px 18px 10px;
+}
+@media (max-height: 580px) {
+  .privacy-note {
+    font-size: 10px;
+    padding: 2px 12px;
+  }
+}

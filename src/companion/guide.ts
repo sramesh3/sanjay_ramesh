@@ -130,6 +130,18 @@ function ranked(q: string, pool: Entry[]) {
     .sort((a, b) => b.score - a.score);
 }
 
+// Keep the original measurements and qualifiers. Convert only the first
+// verb of a profile bullet into first-person speech.
+function narrate(line: string) {
+  if (/^Developing /.test(line)) return "I’m developing " + line.slice(11);
+  if (
+    /^(Built|Support|Work|Mentor|Cut|Used|Compared|Migrated|Co-developed|Led|Improved|Managed|Integrated|Translated|Added|Created|Trained|Optimized|Tested|Retrieved|Developed|Implemented|Applied|Conducted|Designed|Collaborated|Animated|Documented) /.test(
+      line,
+    )
+  )
+    return "I " + line[0].toLowerCase() + line.slice(1);
+  return line;
+}
 function best(e: Entry, q: string) {
   const tokens = stems(q).filter((t) => !stems(e.label).includes(t));
   const choices = e.facts.map((line, i) => ({
@@ -154,37 +166,25 @@ function best(e: Entry, q: string) {
 export function describe(e: Entry, q = "", detail = false) {
   const f = best(e, q);
   const use = e.scene === "experience" && f.i === 0 ? 1 : f.i;
-  if (e.scene === "experience") {
+  if (e.scene === "experience" || e.scene === "projects") {
     const line = e.facts[use];
-    return (
-      e.label +
-      " · " +
-      e.facts[0] +
-      "\n" +
-      line +
-      (detail
-        ? "\n" +
-          e.facts
-            .filter((_, i) => i > 0 && i !== use)
-            .slice(0, 2)
-            .join("\n")
-        : "")
-    );
-  }
-  if (e.scene === "projects") {
-    const line = e.facts[use];
-    return (
-      e.label +
-      "\n" +
-      line +
-      (detail
-        ? "\n" +
-          e.facts
-            .filter((_, i) => i !== use)
-            .slice(0, 2)
-            .join("\n")
-        : "")
-    );
+    const extra = detail
+      ? e.facts
+          .filter((_, i) => i !== use && (i > 0 || e.scene === "projects"))
+          .slice(0, 2)
+          .map(narrate)
+      : [];
+    const head =
+      e.scene === "experience" ? e.label + " · " + e.facts[0] : e.label;
+    const sentence =
+      e.scene === "projects" && use === 0 && /^(A |An )/.test(line)
+        ? e.label + " is " + line[0].toLowerCase() + line.slice(1)
+        : head +
+          "\n" +
+          (e.scene === "projects" && use === 1
+            ? "I used " + line.slice("Built with ".length)
+            : narrate(line));
+    return [sentence, ...extra].join("\n\n");
   }
   if (e.scene === "education") return e.label + "\n" + e.facts.join("\n");
   if (e.scene === "skills") return e.label + "\n" + e.facts.join("\n");
@@ -196,6 +196,31 @@ export function describe(e: Entry, q = "", detail = false) {
     );
   return f.line;
 }
+const topics = [
+  ...new Set([
+    ...Object.values(profile.skills).flat(),
+    ...profile.projects.flatMap((p) => p.techStack),
+    "iOS",
+    "retrieval",
+    "embeddings",
+    "on-device",
+    "search",
+    "NLP",
+    "classification",
+  ]),
+].filter((t) => t.length > 2);
+function connections(a: Entry, b: Entry) {
+  return topics.filter((t) =>
+    [a, b].every((e) => has(normalize(e.facts.join(" ")), normalize(t))),
+  );
+}
+function compare(a: Entry, b: Entry, q: string) {
+  const links = connections(a, b).slice(0, 3);
+  const intro = links.length
+    ? "Both involve " + links.join(" and ") + ".\n\n"
+    : "";
+  return reply(intro + describe(a, q) + "\n\n" + describe(b, q), [a, b]);
+}
 function shared(source: Entry) {
   const terms = new Set(stems(text(source)));
   const counts = new Map<string, number>();
@@ -206,7 +231,9 @@ function shared(source: Entry) {
     .filter((e) => e !== source)
     .map((e) => {
       const overlap = [...new Set(stems(text(e)))].filter((t) => terms.has(t));
-      const score = overlap.reduce((n, t) => n + 1 / (counts.get(t) ?? 1), 0);
+      const score =
+        2 * connections(source, e).length +
+        overlap.reduce((n, t) => n + 1 / (counts.get(t) ?? 1), 0);
       return { e, score };
     })
     .sort((a, b) => b.score - a.score)[0];
@@ -219,8 +246,10 @@ export function tour(q: string): Reply {
   const rankedWork = ranked(interest, work).map((r) => r.e);
   const defaults = /technical|engineering/.test(q)
     ? [
-        ...byRoom("experience").filter((e) => /engineer/i.test(e.keywords)),
-        ...byRoom("projects"),
+        byRoom("experience").find((e) => /engineer/i.test(e.keywords)) ??
+          find("experience"),
+        find("projects"),
+        find("skills", 1),
       ]
     : [about, find("experience"), find("projects"), find("education")];
   const entries =
@@ -256,10 +285,42 @@ export function guide(
     );
     if (role) return reply(describe(role, q), [role]);
   }
+  // Employer names must match roles. A vendor in a tech stack is not an employer.
+  const employer = q.match(
+    /\b(?:work(?:ed|ing)?|intern(?:ed|ing)?|role|internship|job|employed|experience) (?:at|for|with|by) (.+)$/,
+  )?.[1];
+  if (employer && !/^(me|you|them|this|that|the team|a |an )/.test(employer)) {
+    const roles = byRoom("experience");
+    const matching = roles.filter(
+      (e) =>
+        has(normalize(e.label), employer) ||
+        has(employer, normalize(e.label)) ||
+        has(employer, normalize(e.label).split(" ")[0]),
+    );
+    if (!matching.length && !/\b(georgia tech|gt|the lab)\b/.test(employer))
+      return reply(
+        "I can’t confirm an employer from that question. My listed roles are with " +
+          roles.map((e) => e.label).join(", ") +
+          ".",
+        roles,
+      );
+  }
+  const metric = question.match(/\b\d+(?:[.]\d+)?%/)?.[0];
+  if (metric) {
+    const found = work.filter((e) =>
+      e.facts.some((line) => line.includes(metric)),
+    );
+    if (!found.length) return unknown();
+    const e = found[0];
+    return reply(
+      e.label + "\n" + narrate(e.facts.find((line) => line.includes(metric))!),
+      [e],
+    );
+  }
   const current = lookup(context.current);
   const recent = lookup(history.at(-1)?.source);
   const follow =
-    /\b(it|that|there|they|those|more|team|stack|impact|result|results|metrics|how many|how much|why|technologies)\b/.test(
+    /\b(it|that|there|they|those|more|team|stack|impact|result|results|metrics|how many|how much|how did|technologies)\b/.test(
       q,
     );
   const here = /\b(here|this|current|looking at)\b/.test(q);
@@ -280,14 +341,91 @@ export function guide(
           [home],
         );
   }
+  if (
+    /^(what did you do here|tell me about this|what is here)$/.test(q) &&
+    current === home
+  )
+    return reply(
+      "This is my portfolio’s showroom. The windshield takes you to my roles, the wheels to my skills, and the bodywork to my projects.",
+      [find("experience"), find("skills"), find("projects")],
+    );
+  if (
+    /\b(most proud|plans after|what will you|who hired|paid|personal opinion|future goals|your opinion|address of)\b/.test(
+      q,
+    )
+  )
+    return unknown();
+  if (
+    /\b(how many|number of)\b/.test(q) &&
+    /\b(projects|roles|internships)\b/.test(q) &&
+    !here
+  ) {
+    const list = /projects/.test(q)
+      ? byRoom("projects")
+      : byRoom("experience").filter(
+          (e) => !/internships/.test(q) || /intern/i.test(e.keywords),
+        );
+    const kind = /projects/.test(q)
+      ? "projects"
+      : /internships/.test(q)
+        ? "internships"
+        : "roles";
+    return reply(
+      "I have " +
+        list.length +
+        " " +
+        kind +
+        " listed here. " +
+        list.map((e) => e.label).join(" · "),
+      list,
+    );
+  }
   const detail =
-    /technical|detail|deep dive|tell me more|elaborate|in depth/.test(q);
+    /technical|detail|how did you do|deep dive|tell me more|elaborate|in depth/.test(
+      q,
+    );
   if (/^(hi|hello|hey|help|what can you do)$/.test(q))
     return reply(
       "I’m Sanjay’s AI guide. Ask me about my work, compare projects, or pick a tour. You’re in control of every stop.",
       [about, home],
     );
   if (/\btour\b/.test(q)) return tour(q);
+  if (/\b(why should we hire|recruiter|strongest experience)\b/.test(q)) {
+    const roles = byRoom("experience");
+    const featured = [
+      roles.find((e) => /engineer/i.test(e.keywords)),
+      roles.find((e) => /researcher/i.test(e.keywords)),
+    ].filter((e): e is Entry => !!e);
+    return reply(
+      profile.headline +
+        "\n\n" +
+        featured.map((e) => narrate(e.facts[1])).join("\n\n"),
+      featured,
+    );
+  }
+  if (
+    /^(show me |take me to |open |go to |visit )?(your |the )?(work experience|professional experience|work history|experience|roles|jobs|internships)$/.test(
+      q,
+    )
+  ) {
+    const jobs = byRoom("experience").filter(
+      (e) => !/internships/.test(q) || /intern/i.test(e.keywords),
+    );
+    return reply(
+      jobs.map((e) => e.label + " · " + e.facts[0]).join("\n\n"),
+      jobs,
+    );
+  }
+  if (
+    /^(what did you do|how did you do it|what did you use|tell me more|what about it|what did you do there)$/.test(
+      q,
+    ) &&
+    (!subject || subject === home)
+  )
+    return reply("Which role or project do you mean?", [
+      find("experience"),
+      find("projects"),
+    ]);
   if (
     /^(take me |go |bring me |head )?back( please)?$|previous (room|destination)/.test(
       q,
@@ -320,12 +458,17 @@ export function guide(
         "I don’t see a clear connection. Try a technology or topic.",
         [find("projects")],
       );
+    const links = connections(origin, match.e).slice(0, 2);
     return reply(
-      "Another entry to explore alongside " +
-        origin.label +
-        " is " +
-        match.e.label +
-        ".\n" +
+      (links.length
+        ? origin.label +
+          " and " +
+          match.e.label +
+          " both involve " +
+          links.join(" and ") +
+          "."
+        : "You might also like " + match.e.label + ".") +
+        "\n\n" +
         describe(match.e, q),
       [match.e],
     );
@@ -357,10 +500,9 @@ export function guide(
   }
   const coursework = find("education", 2);
   if (/\b(coursework|courses|classes)\b/.test(q))
-    return reply(
-      "My relevant coursework spans both degrees.\n" + coursework.facts[0],
-      [coursework],
-    );
+    return reply("Here’s my relevant coursework.\n" + coursework.facts[0], [
+      coursework,
+    ]);
   if (
     /\b(gpa|education|degrees?|masters?|bachelors?|m s|b s|where did you study)\b/.test(
       q,
@@ -411,9 +553,9 @@ export function guide(
   const named = candidates.filter((c) => c.score >= 100).map((c) => c.e);
   if (named.length >= 2) {
     const first = named.slice(0, 2);
-    return reply(first.map((e) => describe(e, q)).join("\n\n"), first);
+    return compare(first[0], first[1], q);
   }
-  if (here && !named.length && current) {
+  if (here && !named.length && current && current !== home) {
     return reply(describe(current, q, detail), [current]);
   }
   if (
@@ -446,6 +588,7 @@ export function guide(
     !named.length &&
     follow &&
     subject &&
+    subject !== home &&
     (!candidates.length || candidates[0].score < 4)
   ) {
     return reply(describe(subject, q, detail), [subject]);
@@ -504,10 +647,7 @@ export function guide(
     extra &&
     /\b(relate|compare|connection|connect|both|versus|and)\b/.test(q)
   )
-    return reply(describe(primary, q) + "\n\n" + describe(extra, q), [
-      primary,
-      extra,
-    ]);
+    return compare(primary, extra, q);
   return reply(describe(primary, q, detail), [primary]);
 }
 export const records = all;

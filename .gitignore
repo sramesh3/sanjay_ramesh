@@ -43,3 +43,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Keep raw avatar references private. Only approved exports go in public.
+/avatar-references/

@@ -71,6 +71,12 @@ export default function Portfolio() {
             {p.about.map((line) => (
               <p key={line}>{line}</p>
             ))}
+            <details id="interests">
+              <summary>Personal interests</summary>
+              {p.interests.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </details>
             <Contacts />
           </div>
           <Image

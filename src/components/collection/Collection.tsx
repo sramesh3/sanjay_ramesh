@@ -15,6 +15,7 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import Link from "next/link";
+import { connect } from "@/companion/bridge";
 import { Mark, Wordmark } from "./Brand";
 import { createSound } from "./sound";
 import VaultStage from "./VaultStage";
@@ -120,6 +121,10 @@ export default function Collection({ headline }: { headline: string }) {
       }
     },
     [scene, item, room, inside],
+  );
+  useEffect(
+    () => connect(place, !!trip || opening, navigate),
+    [place, trip, opening, navigate],
   );
   const arrive = useCallback(() => {
     audio.current?.quiet();

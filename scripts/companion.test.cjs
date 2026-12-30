@@ -171,3 +171,34 @@ test("Invalid requests, model grounding, outage, quotas and session limit", asyn
     global.fetch = fetch;
   }
 });
+test("Unsupported employer, exact metrics, ambiguity and grounded suggestions", () => {
+  assert.match(ask("Did you work at Google?").answer, /can’t confirm/);
+  assert.match(ask("What was the 78% latency improvement?").answer, /78%/);
+  assert.match(ask("Tell me more").answer, /Which role/);
+  assert.match(ask("Give me a technical tour").answer, /Adobe/);
+  assert.match(ask("What is your coursework?").answer, /Computer Vision/);
+  assert.ok(
+    ask("Tell me about Adobe in technical detail").answer.includes("IVF"),
+  );
+});
+test("Only available scene actions execute, never during travel or from stale context", () => {
+  const { connect, visit } = require("../src/companion/bridge.ts");
+  let calls = 0;
+  const next = (scene, index) => {
+    assert.equal(scene, "projects");
+    assert.equal(index, 1);
+    calls++;
+  };
+  const action = { type: "visit", id: "#projects/constellation" };
+  connect({ scene: "showroom", index: 0 }, true, next)();
+  const off = connect({ scene: "showroom", index: 0 }, true, next);
+  assert.equal(visit(action, "#showroom"), false);
+  off();
+  const disconnect = connect({ scene: "showroom", index: 0 }, false, next);
+  assert.equal(visit(action, "#skills"), false);
+  assert.equal(visit({ ...action, code: "x" }, "#showroom"), false);
+  assert.equal(visit(action, "#showroom"), true);
+  disconnect();
+  assert.equal(visit(action, "#showroom"), false);
+  assert.equal(calls, 1);
+});

@@ -257,3 +257,17 @@
   display: inline-block;
   margin-bottom: 56px;
 }
+.portfolio #interests summary {
+  display: flex;
+  gap: 10px;
+  color: var(--amber);
+  font-size: 14px;
+  padding: 14px 0;
+  border: none;
+}
+.portfolio #interests summary::after {
+  content: "+";
+}
+.portfolio #interests[open] summary::after {
+  content: "−";
+}

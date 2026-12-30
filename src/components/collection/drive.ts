@@ -1,4 +1,5 @@
 import * as T from "three";
+import { host } from "./host";
 import { bearing, radius, studio } from "./studio";
 import { destinations, Room } from "./destinations";
 
@@ -66,6 +67,7 @@ export function drive(
   function schedule() {
     if (!dead && ready && !frame) frame = requestAnimationFrame(draw);
   }
+  const companion = host(stage.scene, schedule);
   function resize() {
     width = canvas.clientWidth;
     height = canvas.clientHeight;
@@ -204,8 +206,9 @@ export function drive(
       }
     });
     update();
+    const acting = companion.tick(dt, camera);
     stage.render();
-    if (goal || opening || moving) schedule();
+    if (goal || opening || moving || acting) schedule();
   }
   function reset() {
     held.clear();
@@ -517,6 +520,7 @@ export function drive(
       sizeObserver.disconnect();
       abort.abort();
       cancelAnimationFrame(frame);
+      companion.stop();
       stage.close();
     },
   };
