@@ -1,3 +1,4 @@
+import WindCar from "./WindCar";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import {
@@ -236,6 +237,11 @@ function Tunnel(props: Props) {
           }}
         />
         {air && <Streamlines />}
+        <WindCar
+          index={index}
+          air={air}
+          toggle={() => setDetail(open ? null : index)}
+        />
         <button className="air" aria-pressed={air} onClick={() => setAir(!air)}>
           <Wind size={18} /> Airflow {air ? "on" : "off"}
         </button>

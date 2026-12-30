@@ -1,0 +1,293 @@
+.live,
+.live canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.live {
+  pointer-events: none;
+}
+.live canvas {
+  opacity: 0;
+  touch-action: none;
+  transition: opacity 0.55s;
+  cursor: grab;
+}
+.live.ready canvas {
+  opacity: 1;
+  pointer-events: auto;
+}
+.live.ready:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    #030405ec,
+    transparent 20%,
+    transparent 70%,
+    #030304db
+  );
+  pointer-events: none;
+}
+.live.at-home:after {
+  background: linear-gradient(
+      #030405ef,
+      transparent 20%,
+      transparent 71%,
+      #030304ed
+    ),
+    linear-gradient(76deg, #050506e0, transparent 46%);
+}
+.tour:has(.live.ready) :is(.angles, .points, .shade),
+.tour:has(.live.ready:not(.at-home)) .caption {
+  display: none;
+}
+.tour:has(.live.ready) .caption {
+  pointer-events: none;
+  bottom: 23%;
+  max-width: 29vw;
+}
+.tour:has(.live.ready) .caption button,
+.live button,
+.live a,
+.drive-pad {
+  pointer-events: auto;
+}
+.tour:has(.live.ready) .caption h1 {
+  font-size: clamp(50px, 5.25vw, 110px);
+}
+.tour:has(.live.ready) .caption p {
+  max-width: 24vw;
+}
+.drive-ui,
+.load-status {
+  position: absolute;
+  bottom: var(--bottom);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 13px;
+  z-index: 1;
+  white-space: nowrap;
+}
+.drive-bar,
+.drive-ui button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.drive-bar {
+  background: #131315d9;
+  backdrop-filter: blur(14px);
+  border: 1px solid #fff4;
+  border-radius: 40px;
+  padding: 2px;
+}
+.drive-bar button,
+.step-in {
+  font-size: 13px;
+  font-weight: 650;
+  padding: 0 14px;
+  height: 42px;
+  border-radius: 32px;
+  gap: 7px;
+}
+.drive-bar [aria-pressed="true"],
+.step-in {
+  background: var(--amber);
+  color: #100d0b;
+}
+.step-in:hover {
+  background: #ffce92;
+  color: #100d0b;
+}
+.guidance,
+.load-status {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+  color: #eee;
+  text-shadow:
+    0 1px 5px #000,
+    0 1px 12px black;
+}
+.load-status {
+  bottom: calc(var(--bottom) + 54px);
+  font-size: 11px;
+}
+.model-credit {
+  position: absolute;
+  right: var(--edge);
+  bottom: calc(var(--bottom) + 62px);
+  z-index: 1;
+  color: #ffffffac;
+  padding: 6px;
+}
+.drive-pad {
+  position: absolute;
+  bottom: calc(var(--bottom) + 112px);
+  left: var(--edge);
+  height: 100px;
+  width: 100px;
+  border-radius: 50%;
+  border: 1px solid #ffffff55;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  background: #06060880;
+  z-index: 1;
+  cursor: move;
+}
+.drive-pad i {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--amber);
+  border-radius: 100%;
+  background: #ffbc7070;
+  transform: translate(var(--x, 0), var(--y, 0));
+}
+@media (min-width: 1000px) and (pointer: fine) {
+  .drive-pad {
+    display: none;
+  }
+}
+@media (max-width: 1150px) {
+  .tour:has(.live.ready) .replay {
+    display: none;
+  }
+  .tour:has(.live.ready) .caption {
+    max-width: 35vw;
+  }
+  .tour:has(.live.ready) .caption p {
+    max-width: 32vw;
+  }
+  .tour:has(.live.ready) .secondary {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .drive-bar button {
+    padding: 0 9px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .drive-bar button[aria-label="Recenter camera"] {
+    display: none;
+  }
+  .drive-ui {
+    bottom: calc(var(--bottom) + 54px);
+    gap: 7px;
+  }
+  .guidance {
+    font-size: 11px;
+  }
+  .model-credit {
+    bottom: var(--bottom);
+    left: 50%;
+    width: 40px;
+    right: auto;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .tour:has(.live.ready) .caption {
+    max-width: none;
+    bottom: auto;
+    top: 14%;
+  }
+  .tour:has(.live.ready) .caption h1 {
+    font-size: clamp(32px, 8vw, 56px);
+    margin: 0 0 8px;
+  }
+  .tour:has(.live.ready) .caption p {
+    max-width: 400px;
+    font-size: 14px;
+  }
+  .tour:has(.live.ready) .caption button {
+    display: none;
+  }
+  .live.at-home:after {
+    background: linear-gradient(
+      #040404e8,
+      #040404ce 22%,
+      transparent 43%,
+      transparent 70%,
+      #050506dc
+    );
+  }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .tour:has(.live.ready) .caption h1 {
+    font-size: 34px;
+  }
+  .tour:has(.live.ready) .caption p {
+    font-size: 12px;
+  }
+  .tour:has(.live.ready) .caption .eyebrow {
+    display: none;
+  }
+  .drive-bar button {
+    height: 34px;
+    padding: 0 9px;
+  }
+  .drive-ui {
+    gap: 5px;
+  }
+}
+.wind-car {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  touch-action: none;
+  cursor: grab;
+  transition: opacity 0.42s;
+}
+.wind-car:active {
+  cursor: grabbing;
+}
+.active-car {
+  opacity: 1;
+  pointer-events: auto;
+}
+.registration:has(.active-car) :is(.streamlines, .vehicle) {
+  display: none;
+}
+.rotate-car {
+  position: absolute;
+  bottom: 19%;
+  left: 65%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  text-shadow: 0 1px 4px black;
+  white-space: nowrap;
+  pointer-events: none;
+}
+@media (max-aspect-ratio: 1/1) {
+  .rotate-car {
+    font-size: 11px;
+    bottom: 18%;
+  }
+  .tunnel .registration:has(.active-car) .air {
+    top: 27%;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .drive-bar button[aria-label="Recenter camera"] {
+    display: flex;
+  }
+}
+@media (max-width: 350px) {
+  .drive-bar button {
+    padding-inline: 7px;
+  }
+  .drive-pad {
+    bottom: calc(var(--bottom) + 157px);
+    width: 80px;
+    height: 80px;
+  }
+}

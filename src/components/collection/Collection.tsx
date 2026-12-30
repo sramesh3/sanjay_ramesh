@@ -19,6 +19,7 @@ import { Mark, Wordmark } from "./Brand";
 import { createSound } from "./sound";
 import VaultStage from "./VaultStage";
 
+import Showroom from "./Showroom";
 import Travel, { Trip } from "./Travel";
 import Exhibit from "./Exhibit";
 import {
@@ -73,6 +74,7 @@ export default function Collection({ headline }: { headline: string }) {
   const [menu, setMenu] = useState(false);
   const [trip, setTrip] = useState<Trip | null>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const [visited, setVisited] = useState(false);
   const [lights, setLights] = useState(false);
   const [missing, setMissing] = useState(false);
   const [sound, setSound] = useState(false);
@@ -93,8 +95,10 @@ export default function Collection({ headline }: { headline: string }) {
       setMenu(false);
       const to = { scene: next, index: i };
       if (next === scene && item === i) return;
-      if (next === "vault") setLights(false);
-      else remember();
+      if (next === "vault") {
+        setLights(false);
+        setVisited(false);
+      } else remember();
       history.pushState(null, "", path(next, i));
       const lounge =
         (scene === "about" || scene === "contact") &&
@@ -132,7 +136,10 @@ export default function Collection({ headline }: { headline: string }) {
       } catch {}
       const restored = resolve(location.hash, entered && !event);
       if (restored.scene !== "vault") remember();
-      else setLights(false);
+      else {
+        setLights(false);
+        setVisited(false);
+      }
       audio.current?.quiet();
       setMenu(false);
       setTrip(null);
@@ -255,6 +262,14 @@ export default function Collection({ headline }: { headline: string }) {
           <VaultStage opening={opening} play={play} onEnter={arrive} />
         )}
         {!room && <div className="shade" />}
+        {(index === 0 || (room && visited)) && (
+          <Showroom
+            lights={lights}
+            enter={navigate}
+            active={index === 0}
+            onReady={setVisited}
+          />
+        )}
         {index === 0 && !missing && (
           <div className="composition points">
             {(["experience", "projects", "skills"] as const).map((key) => (

@@ -34,3 +34,8 @@ New original OpenAI image generation outputs, under the same terms and automotiv
 | threshold.webp | Open door, approach to the dashboard | af86cf3b-08a9-4bd2-a8e3-ff4e9ce8be3b |
 
 The service passage is drawn by the original WebGL shader in passage.ts. Wind tunnel ribbons are original SVG paths. Both are illustrative.
+
+## Live showroom
+
+- public/collection/drive/458.glb and ao.png come from [Three.js](https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf). The [Ferrari 458 Italia by vicent091036](https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6) is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) per the [Three.js asset inventory](https://github.com/mrdoob/three.js/issues/23089) and [creator credit](https://github.com/mrdoob/three.js/blob/dev/examples/webgl_materials_car.html). GLB unchanged, paint, lights and appearance changed at runtime. Attribution is linked from the 3D view in drive/credits.txt. The manufacturer is unaffiliated.
+- The glTF Draco decoder WASM and wrapper are copied from the installed Three.js examples/jsm/libs/draco/gltf directory. Retain drive/DRACO-LICENSE.txt (Apache 2.0, Google Draco project).

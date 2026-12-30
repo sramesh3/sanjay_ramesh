@@ -1,5 +1,17 @@
 # Phase 2 · Inside the collection
 
+## Live 3D navigation · current implementation
+
+The initial Phase 2 milestone relied on fixed illustrated views. The following changes supersede its showroom and project rendering notes. The pre-change checkpoint is 305b91d.
+
+- The default showroom now uses a real-time Three.js hall, a Ferrari 458 mesh, projected floor reflections, six pairs of moving doors and a movable camera. The Three.js vault and original Porsche reveal still precede the hall, so the car changes at the handoff. The earlier guided images and entry points remain available during loading and as a fallback on asset or WebGL failure.
+- Start at /#showroom. Drag to orbit, scroll or pinch to zoom, or click the glass, wheel and bodywork for Experience, Skills and Projects. Clicking a door approaches it. Walk, drag to look, use the mobile pad or WASD, or tap the floor. Walking into a bay enters that section. The arrow keys and the two chevrons approach the six doors. Enter or the named button opens the nearby destination. Home or the recenter button restores the opening view. The top navigation and /portfolio still offer instant access.
+- The wind tunnel is a second interactive 3D scene. Project selection changes the paint and camera. Drag to turn the view, tap the vehicle to toggle the actual project details, or switch the airflow off. The ribbons are illustrative splines. The other exhibits still have fixed cameras with interactive HTML. This is a walkthrough, with no vehicle driving physics.
+- studio.ts builds both environments, loads the locally hosted Draco-compressed model, creates light probes and reflection shaders and handles disposal. drive.ts owns the hall camera, movement constraints, ray intersections, door animation and input. Showroom.tsx exposes accessible controls and fallback states. wind.ts and WindCar.tsx manage the test cell. See ASSETS.md for model license, attribution and decoder source. No new npm dependency. Keep the credit links and files alongside the model.
+- The hall draws only on demand, including movement and door animation. Visiting a section hides and pauses it to preserve position on return. The project scene renders while airflow runs, with motion suppressed under reduced motion. The hall and project drawing buffers are capped at 1.79 and 0.98 megapixels. The model plus decoder and contact shadow add about 1.9 MiB on demand. Check the cost of two live contexts plus the passage on real mobile devices.
+- Browser review covered orbit, door traversal, object picks, returning to the same canvas, touch controls, reduced motion, missing GLB, Classic access and rotating the project vehicle. Next production build, lint and TypeScript passed. First-load JS was 129 kB on / and 110 kB on /portfolio. The app requests the 3D code and model separately. Reproduce in Chromium and physical Safari before release. Follow up on physical-device GPU load, the change of vehicle at the entrance and extending more rooms into navigable spaces.
+- Local captures show the [live hall](docs/review/live/home.jpg), [orbit](docs/review/live/orbit.jpg), [headlights](docs/review/live/beams.jpg), [open door](docs/review/live/door.jpg), [phone](docs/review/live/phone.jpg) and [wind tunnel](docs/review/live/wind.jpg). Screenshots capture camera positions only. Check motion in the running site.
+
 ## Concept and inventory
 
 Follow the car from the turntable to its cockpit, the test facility and the gallery upstairs. A visitor should always know what a physical cue will open, with the same destinations reachable by name. The showroom stays the home position. Classic mode is a separate choice. The intro, sound control, lighting, camera studies and chat survive across the new flow.
@@ -69,7 +81,7 @@ Start with [entrance](docs/review/entrance.jpg), [release](docs/review/bolts.jpg
 - Keep the website self-contained. No downloadable résumé, no degree dates, and no personal document in public. The original uploaded document stayed outside the project. The previous generated PDF and generator were removed. Older local commits still contain the generated file, so use a clean snapshot or squash before publishing the branch history.
 - The chat route handles direct requests for degree dates or documents locally and checks generated answers. Verified both spellings of résumé, CV requests, date questions, normal TA questions, and a simulated model reply. Both PDF filenames returned HTTP 404 on the isolated production preview. Updated review screenshots. The rebuilt Next.js pages report 110 kB and 111 kB first-load JS.
 
-## Phase 2 progress
+## Initial Phase 2 progress (historical)
 
 - 1077683 is the pre-Phase 2 checkpoint. Inventory complete. New imagery uses alternate photographic compositions registered to accessible DOM regions. The same WebP converter prepares each view.
 - destinations.ts maps hashes to rooms, indices and plates. Select by stable names, keep the six classic anchors, and retain #wheel, #rear, #vault and #showroom.
