@@ -6,9 +6,11 @@
     "dev": "__NEXT_DEV_INDICATOR=false next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "plates": "node scripts/plates.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
     "@google-ai/generativelanguage": "^3.1.0",
     "@radix-ui/react-hover-card": "^1.1.13",
     "@react-three/fiber": "^9.1.2",
@@ -39,6 +41,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "15.3.2",
+    "sharp": "^0.34.1",
     "tailwindcss": "^4",
     "tw-animate-css": "^1.2.9",
     "typescript": "^5"

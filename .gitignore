@@ -25,6 +25,9 @@
 .DS_Store
 *.pem
 
+# Keep personal documents out of version control.
+*.pdf
+
 # debug
 npm-debug.log*
 yarn-debug.log*
@@ -40,3 +43,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Keep raw avatar references private. Only approved exports go in public.
+/avatar-references/

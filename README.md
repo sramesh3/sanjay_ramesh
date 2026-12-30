@@ -1,52 +1,13 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sanjay Ramesh · The private collection
 
-## Getting Started
+Next.js App Router, TypeScript, Three.js, Web Audio and responsive WebP imagery. See [the project plan](REDESIGN_PLAN.md) and [asset inventory](ASSETS.md).
 
-First, run the development server:
+## Local development
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Use Node 22 and npm ci. Set GEMINI_API_KEY in .env.local for the server-side portfolio assistant, then run npm run dev. Open http://localhost:3000/#vault to see the intro even after entering. Try /#showroom, /#wheel, /#rear and /portfolio#projects. Camera controls support left and right arrows. Escape skips the sequence.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The assistant uses src/app/api/ask/route.ts and src/data/profile.ts. Keep the key server-side. Keep education dates and personal documents out of public assets, profile data, and assistant answers.
 
-## Chatbot Setup
+## Production
 
-The portfolio chatbot now runs entirely inside this Next.js app through `src/app/api/ask/route.ts`.
-
-Create a `.env.local` file in the project root with:
-
-```bash
-GEMINI_API_KEY=your_gemini_api_key_here
-```
-
-Then restart the dev server with:
-
-```bash
-npm run dev
-```
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Stop the development server. Run npm run lint, npx tsc --noEmit and npm run build, then npm start. Deploy with Next.js server support and the same environment variable. Static-only hosting cannot serve the chat endpoint. No model credentials are required to build or browse either portfolio mode.
