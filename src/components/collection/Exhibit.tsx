@@ -1,3 +1,4 @@
+import { registerNotes } from "@/companion/bridge";
 import WindCar from "./WindCar";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
@@ -224,6 +225,7 @@ function Tunnel(props: Props) {
   const [air, setAir] = useState(true);
   const [detail, setDetail] = useState<number | null>(null);
   const { index, room } = props;
+  useEffect(() => registerNotes(index, () => setDetail(index)), [index]);
   const project = profile.projects[index],
     open = detail === index;
   return (

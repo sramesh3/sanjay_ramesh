@@ -194,3 +194,12 @@ body:has(.ask section) .live.at-home:after {
 body:has(.ask section) .live.at-home .guidance {
   visibility: hidden;
 }
+@media (orientation: portrait) and (min-height: 680px) {
+  body:has(.live.ready.at-home:not([hidden])) .ask .log h2 {
+    font-size: 18px;
+    margin: 0 0 10px;
+  }
+  body:has(.live.ready.at-home:not([hidden])) .ask .log h2 + p {
+    display: none;
+  }
+}

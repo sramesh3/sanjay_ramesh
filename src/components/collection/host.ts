@@ -45,6 +45,14 @@ export function host(scene: T.Scene, schedule: () => void, tunnel = false) {
   const rig = portrait();
   root.add(rig.model);
   shadow(root);
+  // Keep small touch targets contiguous across gaps between fingers, arms
+  // and clothing. Intersect this volume alongside the car for occlusion.
+  const target = new T.Mesh(
+    new T.BoxGeometry(0.54, 1.76, 0.32),
+    new T.MeshBasicMaterial({ visible: false }),
+  );
+  target.position.y = 0.89;
+  root.add(target);
   let mixer: T.AnimationMixer | undefined,
     active: T.AnimationAction | undefined;
   const clips = new Map<string, T.AnimationAction>();

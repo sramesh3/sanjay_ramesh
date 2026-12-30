@@ -35,6 +35,7 @@ import {
 import {
   classic,
   greetEvent,
+  revealNotes,
   serverSnapshot,
   signal,
   snapshot,
@@ -107,7 +108,9 @@ export default function ChatWidget() {
     };
   }, [standard]);
   useEffect(() => {
-    if (log.current) log.current.scrollTop = log.current.scrollHeight;
+    if (log.current)
+      log.current.scrollTop =
+        history.length || notice ? log.current.scrollHeight : 0;
   }, [history, busy, open, notice, tour, atStop]);
   useEffect(() => {
     const last = history.at(-1);
@@ -299,8 +302,9 @@ export default function ChatWidget() {
     e.preventDefault();
     void send(input);
   }
+  const tunnel = !standard && current?.scene === "projects";
   const prompts = [
-    contextQuestion,
+    tunnel ? "Show me the project details" : contextQuestion,
     current && ["experience", "projects"].includes(current.scene)
       ? "Show me something similar"
       : "Which projects and jobs used Swift?",
@@ -308,7 +312,22 @@ export default function ChatWidget() {
   ];
   function actionButton(a: Action, i: number) {
     const entry = a.type === "visit" ? lookup(a.id) : undefined;
-    if (entry?.id === context.current && !standard) return null;
+    if (entry?.id === context.current && !standard) {
+      if (entry.scene !== "projects") return null;
+      return (
+        <button
+          type="button"
+          key={i}
+          disabled={locked}
+          onClick={() => {
+            if (revealNotes(a)) close();
+            else setNotice("Open the project again to see its details.");
+          }}
+        >
+          Open project details <ChevronRight size={14} />
+        </button>
+      );
+    }
     return (
       <button type="button" key={i} disabled={locked} onClick={() => take(a)}>
         {a.type === "tour" ? "Start tour" : entry?.label}
@@ -398,10 +417,17 @@ export default function ChatWidget() {
           <div className="log" ref={log} role="log" tabIndex={0}>
             {!history.length && (
               <>
-                <h2>Where would you like to start?</h2>
+                <h2>
+                  {tunnel
+                    ? "Inside the wind tunnel"
+                    : "Where would you like to start?"}
+                </h2>
                 <p>
-                  Ask about my work or choose a tour. I’ll suggest stops and let
-                  you decide when to move.
+                  {tunnel
+                    ? "You’re looking at " +
+                      current.label +
+                      ". Ask how I built it or compare it with another project."
+                    : "Ask about my work or choose a tour. I’ll suggest stops and let you decide when to move."}
                 </p>
                 <div className="guide-actions">
                   {prompts.map((p) => (

@@ -226,3 +226,31 @@ test("The articulated likeness has finite geometry, grounded feet and bounded co
   t.diagnostic(meshes + " meshes / " + triangles + " triangles");
   assert.ok(meshes <= 16 && triangles < 60000);
 });
+test("Guide identity, scene controls and project notes stay tied to the active exhibit", () => {
+  const {
+    connect,
+    registerNotes,
+    revealNotes,
+  } = require("../src/companion/bridge.ts");
+  assert.match(ask("Who is that person?").answer, /AI guide/);
+  assert.match(ask("What can I do here?").answer, /windshield/);
+  const id = "#projects/constellation";
+  assert.match(ask("What is this airflow?", id).answer, /illustrative/);
+  const response = ask("Show me the project details", id);
+  assert.match(response.answer, /Constellation/);
+  const action = response.actions[0];
+  const project = { scene: "projects", index: 1 };
+  let calls = 0;
+  const unregister = registerNotes(1, () => calls++);
+  const busy = connect(project, true, () => {});
+  assert.equal(revealNotes(action), false);
+  busy();
+  const off = connect(project, false, () => {});
+  assert.equal(revealNotes({ ...action, id: "#projects" }), false);
+  assert.equal(revealNotes({ ...action, extra: "bad" }), false);
+  assert.equal(revealNotes(action), true);
+  unregister();
+  assert.equal(revealNotes(action), false);
+  off();
+  assert.equal(calls, 1);
+});

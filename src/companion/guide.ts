@@ -318,6 +318,43 @@ export function guide(
     );
   }
   const current = lookup(context.current);
+  if (
+    /^(who (is|s) (this|that|the) (guy|person|guide|avatar|man)|are you (really sanjay|real|a real person|an ai|a bot|live)|who am i (talking|speaking) to)\b|\b(your avatar|the avatar|digital guide)\b/.test(
+      q,
+    )
+  ) {
+    return reply(
+      "I’m Sanjay’s AI guide. The 3D character is a stylized likeness based on his profile photo. I answer questions from the public portfolio. For a personal reply, use Contact.",
+      [about, contact],
+    );
+  }
+  if (
+    current?.scene === "projects" &&
+    /^(show me |open |see |view |tell me about )?(the |this )?(project )?(details|highlights|notes)$/.test(
+      q,
+    )
+  )
+    return reply(describe(current, q, true), [current]);
+  if (
+    current?.scene === "projects" &&
+    /\b(airflow|wind tunnel|rotate the car|turn the car)\b/.test(q)
+  )
+    return reply(
+      "Drag to rotate the car or select it to open " +
+        current.label +
+        " details. The Airflow button toggles illustrative trails. They don’t represent measured performance.",
+      [current, home],
+    );
+  if (
+    current === home &&
+    /\b(interact with the car|click on|tap on|windshield|wheels|bodywork|car controls|where can i go|what can i do here)\b/.test(
+      q,
+    )
+  )
+    return reply(
+      "Select the windshield for experience, a wheel for skills or the bodywork for projects. Select the guide to chat. You can also use the navigation menu.",
+      [find("experience"), find("skills"), find("projects")],
+    );
   const recent = lookup(history.at(-1)?.source);
   const follow =
     /\b(it|that|there|they|those|more|team|stack|impact|result|results|metrics|how many|how much|how did|technologies)\b/.test(

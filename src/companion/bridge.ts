@@ -48,6 +48,32 @@ export function visit(action: unknown, from: string) {
   controller(target.scene, target.index);
   return true;
 }
+// A second visit to the active project can reveal its existing notes. Only
+// the currently mounted tunnel can supply this callback.
+let exhibit: { id: string; open: () => void } | undefined;
+export function registerNotes(index: number, open: () => void) {
+  const active = { id: idFor({ scene: "projects", index }), open };
+  exhibit = active;
+  return () => {
+    if (exhibit === active) exhibit = undefined;
+  };
+}
+export function revealNotes(action: unknown) {
+  if (
+    !validAction(action) ||
+    action.type !== "visit" ||
+    !controller ||
+    state.busy ||
+    !exhibit ||
+    exhibit.id !== action.id ||
+    state.current !== action.id ||
+    lookup(action.id)?.scene !== "projects"
+  )
+    return false;
+  exhibit.open();
+  return true;
+}
+
 export type Behavior =
   | "idle"
   | "hidden"
