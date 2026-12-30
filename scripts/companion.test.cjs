@@ -143,6 +143,7 @@ test("Invalid requests, model grounding, outage, quotas and session limit", asyn
   try {
     for (const data of [
       { question: 42 },
+      { question: "hello", history: Array(5).fill({ question: "hello" }) },
       { question: "a".repeat(501) },
       { question: "hi", context: { current: "https://bad.test" } },
       { question: "hi", history: [{ question: "x", source: "#none" }] },

@@ -39,3 +39,7 @@ The service passage is drawn by the original WebGL shader in passage.ts. Wind tu
 
 - public/collection/drive/458.glb and ao.png come from [Three.js](https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf). The [Ferrari 458 Italia by vicent091036](https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6) is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) per the [Three.js asset inventory](https://github.com/mrdoob/three.js/issues/23089) and [creator credit](https://github.com/mrdoob/three.js/blob/dev/examples/webgl_materials_car.html). GLB unchanged, paint, lights and appearance changed at runtime. Attribution is linked from the 3D view in drive/credits.txt. The manufacturer is unaffiliated.
 - The glTF Draco decoder WASM and wrapper are copied from the installed Three.js examples/jsm/libs/draco/gltf directory. Retain drive/DRACO-LICENSE.txt (Apache 2.0, Google Draco project).
+
+## Phase 3
+
+The temporary in-world guide stand in host.ts uses original Three.js geometry and the existing owner-supplied public/images/profile.jpeg through the local Next image optimizer. It adds no new likeness files. No commercial avatar service, motion library or additional license was used. The unused optional host.glb path is reserved for an approved redistributable character. Keep all private reference photos outside public and Git. See AI_COMPANION.md.
